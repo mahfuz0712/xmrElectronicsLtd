@@ -2709,3 +2709,35 @@ button:not(.unstyled), .contact-form input, .contact-form textarea,
     clip-path:none!important;
   }
 }
+
+/* Native scrollbar follows the active XMR accent and appearance mode. */
+:root {
+  color-scheme:dark;
+  scrollbar-color:var(--theme-accent,#c4a66a) #101a22;
+  scrollbar-width:thin;
+}
+:root[data-mode="light"] {
+  color-scheme:light;
+  scrollbar-color:var(--theme-accent,#c4a66a) #e1e9eb;
+}
+:root[data-theme="neon-green"] {--scrollbar-thumb:#39ff14}
+:root[data-theme="neon-orange"] {--scrollbar-thumb:#ff6a00}
+:root[data-theme="neon-yellow"] {--scrollbar-thumb:#fff000}
+:root[data-theme="neon-blue"] {--scrollbar-thumb:#00c8ff}
+:root[data-theme="neon-red"] {--scrollbar-thumb:#ff2448}
+:root {--scrollbar-thumb:var(--theme-accent,#c4a66a)}
+:root[data-mode="dark"] {--scrollbar-track:#101a22;--scrollbar-thumb-hover:var(--theme-accent-bright,#dfc58f)}
+:root[data-mode="light"] {--scrollbar-track:#e1e9eb;--scrollbar-thumb-hover:var(--theme-accent,#c4a66a)}
+html,body,* {
+  scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width:thin;
+}
+::-webkit-scrollbar {width:10px;height:10px}
+::-webkit-scrollbar-track {background:var(--scrollbar-track,#101a22)}
+::-webkit-scrollbar-thumb {
+  background:var(--scrollbar-thumb,#c4a66a);
+  border:2px solid var(--scrollbar-track,#101a22);
+  border-radius:0;
+}
+::-webkit-scrollbar-thumb:hover {background:var(--scrollbar-thumb-hover,var(--theme-accent-bright,#dfc58f))}
+::-webkit-scrollbar-corner {background:var(--scrollbar-track,#101a22)}
