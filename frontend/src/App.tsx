@@ -84,6 +84,8 @@ function LeadershipProfilePage({ person }: { person: typeof leadershipProfiles[n
 
 function App() {
   const isMuxOSPage = window.location.pathname.replace(/\/+$/, '') === '/muxos';
+  const profileSlug = window.location.pathname.match(/^\/leadership\/([^/]+)\/?$/)?.[1];
+  const activeProfile = leadershipProfiles.find((person) => person.id === profileSlug);
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
