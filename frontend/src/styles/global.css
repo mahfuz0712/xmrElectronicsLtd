@@ -2636,3 +2636,76 @@ button:not(.unstyled), .contact-form input, .contact-form textarea,
   .profile-console-profile p {font-size:12px!important;line-height:1.65}
   .profile-console-profile ul {font-size:11px!important;line-height:1.7}
 }
+
+
+/* Enforce the reference's angular frame geometry on ALL interactive controls.
+   Four chamfered corners; deliberately stronger than legacy component rules. */
+:root {
+  --xmr-button-cut:9px;
+}
+:root :is(
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  .button,
+  .button-primary,
+  .form-submit,
+  .nav-cta,
+  .nav-mobile-cta,
+  .nav-mode-toggle,
+  .nav-theme-control,
+  .menu-toggle,
+  .muxos-cta,
+  .software-link,
+  .leader-view-profile,
+  .social-links a,
+  .contact-detail a,
+  .catalog-card a,
+  .software-catalog-card a,
+  .profile-console-dock a,
+  .footer-column a,
+  .closing-band a
+) {
+  border-radius:0!important;
+  clip-path:polygon(
+    0 var(--xmr-button-cut),
+    var(--xmr-button-cut) 0,
+    calc(100% - var(--xmr-button-cut)) 0,
+    100% var(--xmr-button-cut),
+    100% calc(100% - var(--xmr-button-cut)),
+    calc(100% - var(--xmr-button-cut)) 100%,
+    var(--xmr-button-cut) 100%,
+    0 calc(100% - var(--xmr-button-cut))
+  )!important;
+}
+/* Navbar text links also get a framed, angular hit-area rather than plain rounded controls. */
+.nav-links>a:not(.nav-mobile-cta) {
+  display:inline-flex;
+  align-items:center;
+  min-height:38px;
+  padding:0 10px;
+  border:1px solid transparent;
+  border-radius:0!important;
+  clip-path:polygon(0 7px,7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px))!important;
+  transition:color .2s ease,background .2s ease,border-color .2s ease;
+}
+.nav-links>a:not(.nav-mobile-cta):hover,
+.nav-links>a:not(.nav-mobile-cta):focus-visible {
+  color:var(--theme-accent-bright,var(--theme-accent))!important;
+  background:rgba(var(--theme-accent-rgb,196,166,106),.09)!important;
+  border-color:rgba(var(--theme-accent-rgb,196,166,106),.48)!important;
+}
+.nav-links>a:not(.nav-mobile-cta):focus-visible {
+  outline:1px solid var(--theme-accent)!important;
+  outline-offset:2px;
+}
+@media(max-width:900px) {
+  .nav-links>a:not(.nav-mobile-cta) {
+    min-height:44px;
+    padding:0 12px;
+    border-bottom:1px solid var(--line);
+    clip-path:none!important;
+  }
+}
