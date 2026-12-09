@@ -4,25 +4,35 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: corepack enable && pnpm install && pnpm build
+    buildCommand: corepack enable && pnpm install --no-frozen-lockfile && pnpm build
     startCommand: pnpm start
     healthCheckPath: /api/health
     envVars:
+      - key: NODE_VERSION
+        value: 26.0.0
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 10000
-      - key: MONGODB_URI
+      - key: DB_SUBDOMAIN
         sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_CLUSTER
+        sync: false
+      - key: DB_NAME
+        value: xmr_electronics
       - key: CLIENT_URL
-        value: "*"
+        sync: false
 
   - type: web
     name: xmr-electronics-web
     runtime: static
     rootDir: frontend
-    buildCommand: corepack enable && pnpm install && pnpm build
+    buildCommand: corepack enable && pnpm install --no-frozen-lockfile && pnpm build
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://xmr-electronics-api.onrender.com/api

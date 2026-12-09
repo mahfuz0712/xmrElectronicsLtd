@@ -2,14 +2,15 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import { errorMiddleware } from 'nexus-backend';
 import inquiryRoutes from './routes/inquiryRoutes.js';
-import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((origin) => origin.trim());
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 app.use(helmet());
 app.use(cors({
@@ -24,7 +25,11 @@ app.use(cors({
 app.use(express.json({ limit: '20kb' }));
 
 app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', service: 'xmr-electronics-api' });
+  res.status(200).json({
+    success: true,
+    data: { status: 'ok', service: 'xmr-electronics-api' },
+    message: 'API is healthy',
+  });
 });
 
 app.use('/api/inquiries', rateLimit({
@@ -34,6 +39,8 @@ app.use('/api/inquiries', rateLimit({
   legacyHeaders: false,
 }), inquiryRoutes);
 
-app.use(errorHandler);
+// Nexus Backend supplies both the 404 handler and the global error handler.
+// Keep this last so every route uses the same response contract.
+app.use(...errorMiddleware);
 
 export default app;
