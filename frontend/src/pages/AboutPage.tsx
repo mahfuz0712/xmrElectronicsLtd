@@ -1,0 +1,3 @@
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+export default function AboutPage(){return <><Navbar/><main className="intro-section section-pad"><div className="container intro-grid"><div className="section-kicker"><span>01 / ABOUT XMR</span><i/></div><div className="intro-copy"><p className="overline">XMR ELECTRONICS LTD</p><h1>About XMR Electronics</h1><div className="intro-bottom"><p>XMR Electronics LTD is a Bangladesh-based electronics manufacturing company with a vision spanning personal technology, computing, components, networking and home electronics. Our ambition is to make useful technology more accessible through thoughtful products and dependable engineering.</p></div></div></div></main><Footer/></>;}
