@@ -373,6 +373,14 @@ export default function HeroScene() {
     let isVisible = true;
     let isPageVisible = document.visibilityState === 'visible';
     let elapsed = 0;
+    let scrollProgress = 0;
+    const onScroll = () => {
+      const bounds = host.parentElement?.getBoundingClientRect();
+      const travel = Math.max(bounds?.height ?? 1, 1);
+      scrollProgress = THREE.MathUtils.clamp(-(bounds?.top ?? 0) / travel, 0, 1);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     const resize = () => {
       const bounds = host.getBoundingClientRect();
@@ -392,11 +400,12 @@ export default function HeroScene() {
       pointer.lerp(target, 0.045);
 
       if (!reducedMotion) {
-        world.rotation.y = -0.2 + pointer.x * 0.32 + time * 0.000055;
+        world.rotation.y = -0.2 + pointer.x * 0.32 + time * 0.000055 + scrollProgress * 0.72;
+        world.position.y = -scrollProgress * 0.62;
         world.rotation.x = -0.18 + pointer.y * 0.22 + Math.sin(time * 0.00022) * 0.035;
         board.rotation.z = -0.12 + Math.sin(time * 0.00025) * 0.035;
         processor.rotation.z = Math.sin(time * 0.00035) * 0.035;
-        orbitGroup.rotation.y = time * 0.00012;
+        orbitGroup.rotation.y = time * 0.00012 + scrollProgress * 1.1;
         orbitGroup.rotation.x = 0.12 + pointer.y * 0.14;
         satellites.forEach((satellite) => {
           const { angle, radius } = satellite.userData as { angle: number; radius: number };
@@ -449,6 +458,7 @@ export default function HeroScene() {
       observer.disconnect();
       visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('scroll', onScroll);
       host.removeEventListener('pointermove', onPointerMove);
       host.removeEventListener('pointerleave', onPointerLeave);
       scene.traverse((object) => {
