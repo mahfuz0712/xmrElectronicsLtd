@@ -1790,3 +1790,158 @@ html,body,#root{width:100%;min-height:100%;background:#000!important;color:#e2e8
 .profile-console-footer { display:flex; justify-content:space-between; gap:14px; padding:11px 16px; color:#627d89; background:#081017; font:8px 'Share Tech Mono',monospace; letter-spacing:.5px; }
 @media(max-width:800px) { .profile-database-page { padding:20px 0 38px; } .profile-console-header { grid-template-columns:1fr auto; } .profile-console-header h1 { justify-self:end; } .profile-console-state { display:none; } .profile-console-main { grid-template-columns:1fr; } .profile-console-portrait,.profile-console-portrait>img { min-height:0; height:430px; } .profile-console-portrait { border-right:0; border-bottom:1px solid #2b4653; } .profile-console-footer { flex-direction:column; } }
 @media(max-width:520px) { .profile-console-header { padding:0 13px; height:52px; } .profile-console-brand { font-size:14px; gap:7px; } .profile-console-brand span { display:none; } .profile-console-header h1 { font-size:14px; } .profile-console-toolbar { padding:0 12px; gap:12px; font-size:8px; } .profile-console-classification { display:none; } .profile-console-portrait,.profile-console-portrait>img { height:360px; } .profile-console-person { padding:15px; } .profile-console-person h2 { font-size:23px; } .profile-console-panel { margin:10px 9px 0; } .profile-console-info { grid-template-columns:1fr; } .profile-console-dock a { min-width:0; flex:1; padding:11px 3px; } .profile-console-dock a>span:last-child { font-size:7px; } .profile-console-footer { font-size:7px; } }
+
+
+/* XMR corporate personnel-console visual system — site-wide theme */
+:root {
+  color-scheme: dark;
+  --bg: #080e14;
+  --panel: #101a22;
+  --panel2: #172630;
+  --line: rgba(142, 174, 188, .18);
+  --muted: #91a5ad;
+  --text: #e1e8e8;
+  --cyan: #c4a66a;
+  --cyan2: #e0c58d;
+  --orange: #c4a66a;
+  --xmr-steel: #183443;
+  --xmr-steel-light: #24495b;
+  --xmr-gold: #c4a66a;
+  --xmr-gold-soft: #dfc58f;
+}
+html, body { background:#080e14; color:#e1e8e8; }
+body { background:linear-gradient(180deg,#0a1219 0%,#080e14 48%,#0a1117 100%); }
+::selection { color:#071017; background:#c4a66a; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid #c4a66a; outline-offset:3px; }
+
+/* Shared navigation and brand */
+.site-header { background:rgba(7,15,21,.94); border-bottom:1px solid rgba(112,151,168,.24); box-shadow:0 8px 30px rgba(0,0,0,.18); }
+.brand-mark { border-color:rgba(196,166,106,.65); }
+.brand-mark span { background:#c4a66a; }
+.brand-copy small { color:#91a7b1; }
+.nav-links>a { color:#b1c0c5; }
+.nav-links>a:hover,.footer-column a:hover { color:#dfc58f; }
+.nav-cta,.nav-mobile-cta { color:#dfc58f; border-color:rgba(196,166,106,.5); background:rgba(196,166,106,.045); }
+.nav-cta:hover { background:rgba(196,166,106,.13); }
+.menu-toggle { color:#d7e0e1; }
+.nav-links-open { background:#0d1921; }
+
+/* Hero: restrained industrial control-room aesthetic */
+.hero { background:radial-gradient(ellipse at 78% 45%,rgba(48,91,111,.22),transparent 42%),linear-gradient(112deg,#080e14 28%,#101e27 100%); border-bottom-color:rgba(126,160,174,.22); }
+.hero-grid { background-image:linear-gradient(rgba(143,174,185,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,174,185,.045) 1px,transparent 1px); opacity:.42; }
+.hero-glow { background:rgba(79,126,145,.13); }
+.eyebrow,.hero-description { color:#a7b6ba; }
+.eyebrow-line,.scroll-cue span { background:#c4a66a; }
+.hero h1 span { color:#d0b477; }
+.hero-meta strong { color:#d0b477; }
+.hero-meta span,.scroll-cue { color:#91a2a8; }
+.hero-art { opacity:.78; }
+.orbit { border-color:rgba(155,183,190,.2); }
+.core-cube { filter:drop-shadow(0 0 38px rgba(89,137,153,.2)); }
+.cube-face { border-color:rgba(150,185,194,.55); background:linear-gradient(145deg,rgba(108,151,166,.18),rgba(12,31,41,.3)); box-shadow:inset 0 0 40px rgba(121,161,173,.07); }
+.cube-front { color:#d0b477; }
+.art-label,.art-coordinate { color:rgba(179,198,199,.65); }
+
+/* Section rhythm and headings */
+.intro-section,.capabilities-section,.contact-section { background:#0d1820; }
+.products-section,.story-section { background:#080e14; }
+.section-kicker { color:#91a5ad; }
+.section-kicker i { background:#c4a66a; }
+.overline { color:#d0b477; }
+.intro-copy h2 em,.section-heading h2 em,.capabilities-heading h2 em,.story-copy h2 em,.contact-copy h2 em { color:#d0b477; }
+.intro-bottom p,.capabilities-heading>p:not(.overline),.story-copy>p:not(.overline),.contact-copy>p:not(.overline),.section-side-copy { color:#a0afb3; }
+.inline-link,.text-link { color:#d8dfdf; }
+.inline-link:hover,.text-link:hover { color:#dfc58f; }
+
+/* Product and capability panels */
+.product-grid { border-color:rgba(139,171,183,.2); }
+.product-card { background:linear-gradient(145deg,rgba(30,52,64,.45),rgba(8,15,21,.18)); border-color:rgba(139,171,183,.2); }
+.product-card:hover { background:rgba(94,132,146,.1); }
+.product-card-top svg,.card-arrow,.capability-item>span,.principles-strip svg { color:#c4a66a; }
+.product-card h3,.capability-item h3 { color:#e2e8e7; }
+.product-card>p,.capability-item p { color:#9cabb0; }
+.product-tags span { color:#bdc9ca; border-color:rgba(151,180,188,.22); background:rgba(20,37,46,.35); }
+.product-note { color:#82949a; }
+.capability-item,.capability-item:first-child { border-color:rgba(139,171,183,.2); }
+.capability-item>svg { color:#8ca3aa; }
+.principles-strip { border-color:rgba(139,171,183,.22); }
+.principles-strip>div { color:#c1cccd; border-color:rgba(139,171,183,.2); }
+
+/* Software cards */
+.software-section { background:linear-gradient(180deg,#0d1820,#09121a); }
+.software-card { background:linear-gradient(145deg,#172b36,#0b151d 75%); border-color:rgba(132,169,181,.27); }
+.software-card:before { background:linear-gradient(90deg,#c4a66a,#567b8a); }
+.software-card-top { color:#91a9b0; }
+.software-card-top svg,.software-mark span { color:#d0b477; }
+.software-mark { color:#e2e9e8; }
+.software-card h3 { color:#e0e8e7; }
+.software-card p { color:#a0b0b4; }
+.software-link { color:#dfc58f; border-color:rgba(196,166,106,.35); }
+.software-link:hover { background:rgba(196,166,106,.12); }
+
+/* Story, contact and forms */
+.story-visual { background:radial-gradient(ellipse at 50% 45%,rgba(77,122,139,.2),transparent 55%),linear-gradient(145deg,#172b35,#0a141b); border-color:rgba(135,170,180,.25); }
+.story-visual:before,.story-visual:after { border-color:rgba(153,183,188,.18); }
+.story-visual-inner svg,.story-visual-inner small,.founders-block>.overline { color:#d0b477; }
+.story-visual-inner>span,.story-index,.story-facts span { color:#91a4aa; }
+.founder-avatar { background:rgba(196,166,106,.12); color:#dfc58f; border:1px solid rgba(196,166,106,.28); }
+.founder-row span,.founder-row p { color:#9babb0; }
+.contact-form { background:linear-gradient(145deg,#172630,#101a22); border-color:rgba(138,172,183,.22); }
+.form-heading { color:#c4d0d0; }
+.form-heading svg,.contact-detail>span { color:#d0b477; }
+.contact-form label { color:#bdc9c9; }
+.contact-form input,.contact-form textarea,.contact-form select { background:#0a131a; border-color:rgba(139,172,183,.24); color:#e2e9e8; }
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus { border-color:rgba(196,166,106,.8); }
+.contact-form input::placeholder,.contact-form textarea::placeholder { color:#71858d; }
+.form-privacy { color:#82949a; }
+.closing-band { background:linear-gradient(100deg,#b99a5c,#d2b77e); color:#101820; }
+.closing-inner a { color:#101820; }
+
+/* Footer */
+.footer { background:#060c11; border-top:1px solid rgba(125,159,171,.18); }
+.brand-light .brand-copy small { color:#8fa3aa; }
+.footer-brand-col>p,.footer-column>a,.footer-contact>span { color:#91a2a8; }
+.footer-column h4 { color:#e0e7e6; }
+.footer-contact>span svg,.footer-contact>a svg,.footer-contact .footer-contact-link { color:#d0b477; }
+.social-links a { border-color:rgba(139,171,183,.22); color:#a9b9bc; }
+.social-links a:hover { color:#dfc58f; border-color:#c4a66a; }
+.social-pending,.footer-bottom { color:#788c93; }
+
+/* MUX OS project page uses the same steel-blue and warm-metal palette */
+.muxos-page { background:#080e14; color:#e1e8e8; }
+.muxos-page-header { background:rgba(7,15,21,.95); border-bottom-color:rgba(126,160,174,.22); }
+.muxos-back { color:#d0b477; }
+.muxos-hero { background:radial-gradient(ellipse at 75% 45%,rgba(54,98,116,.22),transparent 45%),linear-gradient(115deg,#080e14,#12232d); }
+.muxos-eyebrow { color:#a2b3b7; }
+.muxos-title span { color:#d0b477; text-shadow:0 0 22px rgba(196,166,106,.28); }
+.muxos-lead,.muxos-section p { color:#a5b5b8; }
+.muxos-section { border-top-color:rgba(139,171,183,.2); }
+.muxos-section h2 em { color:#d0b477; }
+.muxos-feature { background:linear-gradient(145deg,#172b36,#0b151d); border-color:rgba(132,169,181,.27); }
+.muxos-feature svg { color:#d0b477; }
+.muxos-feature h3 { color:#e2e8e7; }
+
+/* Leadership directory and individual profile retain the reference console language */
+.leadership-section { background:#080e14; border-color:rgba(139,171,183,.22); }
+.leadership-heading h2 em { color:#d0b477; text-shadow:0 0 22px rgba(196,166,106,.2); }
+.leadership-grid { gap:18px; }
+.leader-card { background:linear-gradient(145deg,#172b36,#09131b 75%); border-color:rgba(132,169,181,.28); }
+.leader-card:hover { border-color:#c4a66a; box-shadow:0 14px 42px rgba(0,0,0,.3); }
+.leader-photo-wrap { background:#101e26; border-bottom-color:rgba(139,171,183,.24); }
+.leader-code { color:#e4d2a8; }
+.leader-region,.leader-role { color:#d0b477; }
+.leader-info h3 { color:#e4e9e7; }
+.leader-bio { color:#a3b2b5; }
+.leadership-disclaimer { color:#84969c; }
+.leader-open-record { background:#294b5a; color:#f0e5ca; }
+.leader-view-profile { color:#d0b477; }
+
+/* Shared interaction states and responsive mobile surfaces */
+.button-primary { background:linear-gradient(105deg,#c4a66a,#d9bf88); color:#111920; }
+.button-primary:hover { background:#e0c991; }
+.profile-console { box-shadow:0 25px 90px rgba(0,0,0,.5); }
+@media(max-width:680px) {
+  .nav-links { background:#0d1921; }
+  .hero { background:radial-gradient(ellipse at 70% 40%,rgba(48,91,111,.18),transparent 45%),#080e14; }
+  .contact-form { padding:25px 20px; }
+}
