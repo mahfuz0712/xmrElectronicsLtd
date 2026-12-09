@@ -28,10 +28,10 @@ function makeLabelTexture() {
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = '#020817';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = '#0757ff';
+  context.strokeStyle = '#c4a66a';
   context.lineWidth = 5;
   context.strokeRect(12, 12, 488, 232);
-  context.shadowColor = '#0757ff';
+  context.shadowColor = '#c4a66a';
   context.shadowBlur = 24;
   context.fillStyle = '#dce8ff';
   context.font = '800 112px Arial, sans-serif';
@@ -39,7 +39,7 @@ function makeLabelTexture() {
   context.textBaseline = 'middle';
   context.fillText('XMR', 256, 125);
   context.shadowBlur = 0;
-  context.fillStyle = '#397aff';
+  context.fillStyle = '#dfc58f';
   context.font = '600 20px Arial, sans-serif';
   context.fillText('ELECTRONICS  /  ENGINEERED FOR TOMORROW', 256, 205);
 
