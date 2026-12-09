@@ -2593,3 +2593,46 @@ button:not(.unstyled), .contact-form input, .contact-form textarea,
   .profile-console-photo-corner {top:12px;left:calc(50% - 78px)}
   .profile-console-data {grid-column:1;grid-row:2}
 }
+
+
+/* Improve readability across the personnel profile record. */
+.profile-console-kicker {font-size:10px!important;letter-spacing:1px}
+.profile-console-person h2 {font-size:clamp(25px,2.4vw,32px)!important;line-height:1.12}
+.profile-console-person p {font-size:12px!important;line-height:1.5}
+.profile-console-avatar {width:48px;height:48px;font-size:11px}
+.profile-console-panel-title {padding:12px 15px;font-size:11px!important;letter-spacing:.9px}
+.profile-console-panel-title span:last-child {font-size:10px!important}
+.profile-console-asset {gap:13px;padding:14px 15px}
+.profile-console-file {width:38px;height:38px;font-size:10px}
+.profile-console-asset strong {font-size:11px!important;line-height:1.5}
+.profile-console-asset small {font-size:9px!important;line-height:1.5}
+.profile-console-file-state {font-size:10px!important}
+.profile-console-info {padding:5px 15px 11px;column-gap:15px}
+.profile-console-info>div {gap:12px;padding:10px 5px}
+.profile-console-info>div span {font-size:9px!important;line-height:1.5;letter-spacing:.25px}
+.profile-console-info>div strong {font-size:13px!important;line-height:1.45}
+.profile-console-profile {padding:15px 17px 17px}
+.profile-console-profile>div+div {margin-top:13px;padding-top:12px}
+.profile-console-profile>div>span {font-size:10px!important;letter-spacing:.8px}
+.profile-console-profile p {font-size:13px!important;line-height:1.7}
+.profile-console-profile ul {font-size:12px!important;line-height:1.8}
+.profile-console-dock a>span:last-child {font-size:10px!important;letter-spacing:.8px}
+.profile-console-footer {font-size:9px!important;line-height:1.5}
+@media(max-width:760px) {
+  .profile-console-person h2 {font-size:23px!important}
+  .profile-console-info {grid-template-columns:1fr!important}
+  .profile-console-info>div span {font-size:9px!important}
+  .profile-console-info>div strong {font-size:12px!important}
+  .profile-console-profile p {font-size:12px!important}
+  .profile-console-profile ul {font-size:11px!important}
+}
+@media(max-width:560px) {
+  .profile-console-person h2 {font-size:24px!important}
+  .profile-console-person p {font-size:11px!important}
+  .profile-console-panel-title {font-size:10px!important}
+  .profile-console-asset strong {font-size:10px!important}
+  .profile-console-info>div span {font-size:9px!important}
+  .profile-console-info>div strong {font-size:12px!important}
+  .profile-console-profile p {font-size:12px!important;line-height:1.65}
+  .profile-console-profile ul {font-size:11px!important;line-height:1.7}
+}
