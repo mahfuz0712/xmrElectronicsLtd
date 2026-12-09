@@ -27,7 +27,7 @@ export default function MuxOSPage() {
             <h1 className="muxos-title">MUX<span>OS</span></h1>
             <p className="muxos-lead">A Linux operating system project from XMR, built around a clean Debian foundation, a distinctive desktop experience and the freedom to shape your own computing environment.</p>
             <div className="muxos-cta">
-              <a className="button button-primary" href="https://github.com/mahfuz0712/bornomalaOS" target="_blank" rel="noreferrer">Explore the OS project <ArrowUpRight size={16} /></a>
+              <a className="button button-primary" href="https://github.com/mahfuz0712/muxOSForPC" target="_blank" rel="noreferrer">Explore the OS project <ArrowUpRight size={16} /></a>
               <a className="text-link" href="https://xmrlablandingpage.onrender.com/" target="_blank" rel="noreferrer">Discover XMR Lab <ArrowUpRight size={16} /></a>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function MuxOSPage() {
             <h2>Software is part of<br /><em>the XMR vision.</em></h2>
             <p>From operating-system experiments to software projects, XMR is interested in the systems and tools that make technology more useful.</p>
             <div className="muxos-cta">
-              <a className="button button-primary" href="https://github.com/mahfuz0712/bornomalaOS" target="_blank" rel="noreferrer">MUX OS project repository <ArrowUpRight size={16} /></a>
+              <a className="button button-primary" href="https://github.com/mahfuz0712/muxOSForPC" target="_blank" rel="noreferrer">MUX OS project repository <ArrowUpRight size={16} /></a>
               <a className="text-link" href="https://xmrlablandingpage.onrender.com/" target="_blank" rel="noreferrer">XMR Lab website <ArrowUpRight size={16} /></a>
             </div>
           </div>
