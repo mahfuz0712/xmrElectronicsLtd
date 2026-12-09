@@ -1657,3 +1657,29 @@ html,body,#root{width:100%;min-height:100%;background:#000!important;color:#e2e8
     height: 81px;
   }
 }
+
+
+/* Leadership directory — cinematic profile cards inspired by the supplied reference. */
+.leadership-section{background:#000;border-block:1px solid rgba(7,87,255,.2)}
+.leadership-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin:42px 0 54px}
+.leadership-heading h2{font:650 clamp(42px,5vw,70px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:0}
+.leadership-heading h2 em{font-style:normal;color:#0757ff;text-shadow:0 0 24px rgba(7,87,255,.25)}
+.leadership-heading .section-side-copy{max-width:430px;margin:0 0 8px}
+.leadership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.leader-card{min-width:0;background:linear-gradient(145deg,#071020,#02050c 72%);border:1px solid rgba(7,87,255,.28);overflow:hidden;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);transition:transform .3s,border-color .3s,box-shadow .3s}
+.leader-card:hover{transform:translateY(-6px);border-color:#0757ff;box-shadow:0 14px 42px rgba(0,55,190,.2)}
+.leader-photo-wrap{height:270px;position:relative;overflow:hidden;background:#050b18;border-bottom:1px solid rgba(7,87,255,.25)}
+.leader-photo-wrap:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.leader-photo-wrap img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 34%;filter:saturate(.72) contrast(1.06);transition:transform .5s,filter .5s}
+.leader-card:hover .leader-photo-wrap img{transform:scale(1.045);filter:saturate(.95) contrast(1.06)}
+.leader-code{position:absolute;z-index:1;left:18px;bottom:15px;color:#d9e4ff;font:600 10px 'Share Tech Mono',monospace;letter-spacing:1.5px}
+.leader-info{padding:24px 24px 27px}
+.leader-region{color:#7298ed;font:600 10px 'Share Tech Mono',monospace;letter-spacing:1.2px;text-transform:uppercase}
+.leader-info h3{font:700 23px/1.2 Manrope,sans-serif;margin:12px 0 7px;color:#edf2ff}
+.leader-role{font-size:13px;font-weight:700;color:#8eafff;margin:0 0 15px}
+.leader-bio{font-size:13px;line-height:1.75;color:#9aa9c1;margin:0}
+.leadership-disclaimer{margin:28px 0 0;color:#64738b;font:10px/1.7 'Share Tech Mono',monospace;letter-spacing:1px}
+@media(max-width:900px){.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leader-photo-wrap{height:250px}}
+@media(max-width:760px){.leadership-heading{display:block}.leadership-heading .section-side-copy{margin-top:24px}.leadership-grid{gap:14px}.leader-info{padding:20px}.leader-info h3{font-size:20px}}
+@media(max-width:520px){.leadership-grid{grid-template-columns:1fr}.leader-photo-wrap{height:300px}.leader-info{padding:22px}}
+@media(prefers-reduced-motion:reduce){.leader-card,.leader-photo-wrap img{transition:none}}
