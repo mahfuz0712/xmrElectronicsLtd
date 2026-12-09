@@ -2090,3 +2090,62 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .profile-console-main,.profile-console-data {background-color:rgba(3,10,7,.42)}
 .profile-console-panel {border-radius:0}
 .profile-console a:focus-visible {outline:1px solid #dce8dc;outline-offset:2px}
+
+
+/* XMR personnel-console finish: angular edges, glass panels and warm monochrome branding. */
+:root {
+  --xmr-gold: #c4a66a;
+  --xmr-gold-soft: #dfc58f;
+  --xmr-ink: #07100f;
+  --xmr-glass: rgba(5, 17, 16, .78);
+  --xmr-border: rgba(205, 220, 211, .42);
+}
+.brand-logo {
+  filter: grayscale(1) sepia(.62) saturate(.72) hue-rotate(350deg) brightness(1.18) contrast(1.08);
+  opacity: .96;
+}
+.site-header {
+  background: rgba(4, 12, 12, .84);
+  border-bottom-color: rgba(210, 224, 215, .2);
+}
+.button, .nav-cta, .nav-mobile-cta, .menu-toggle, .social-links a,
+button:not(.unstyled), .contact-form input, .contact-form textarea,
+.contact-form select, .product-tags span {
+  border-radius: 0 !important;
+}
+.button, .nav-cta, .nav-mobile-cta, .menu-toggle {
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+}
+.button-primary {
+  background: rgba(196, 166, 106, .92);
+  color: #101713;
+  box-shadow: inset 0 0 0 1px rgba(239, 223, 184, .45);
+}
+.button-primary:hover { background: #dfc58f; }
+.nav-cta, .nav-mobile-cta {
+  border-color: rgba(196, 166, 106, .62);
+  color: #dfc58f;
+  background: rgba(6, 17, 16, .48);
+}
+.product-card, .contact-form, .software-card, .leader-card,
+.story-visual, .capability-item, .principles-strip {
+  border-radius: 0 !important;
+}
+.product-card, .contact-form, .software-card {
+  background-color: rgba(5, 17, 16, .68);
+  border-color: rgba(205, 220, 211, .25);
+  backdrop-filter: blur(10px);
+}
+.contact-form input, .contact-form textarea, .contact-form select {
+  background: rgba(3, 13, 13, .72);
+  border-color: rgba(205, 220, 211, .28);
+}
+.product-tags span {
+  border-color: rgba(205, 220, 211, .28);
+  background: rgba(5, 16, 15, .45);
+}
+.leader-card { border: 1px solid rgba(205, 220, 211, .28); }
+.brand:hover .brand-logo { opacity: 1; }
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .product-card, .contact-form, .software-card { backdrop-filter: none; }
+}
