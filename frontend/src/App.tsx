@@ -1,12 +1,13 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import HeroScene from './components/HeroScene';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Cpu, CircuitBoard, Smartphone,
   Network, House, Zap, Globe2, ShieldCheck, Send, CheckCircle2,
-  Factory, Lightbulb, Boxes, ChevronRight
+  Factory, Lightbulb, Boxes, ChevronRight, Code2, ExternalLink, MonitorCog
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import MuxOSPage from './components/MuxOSPage';
 import { company, productGroups, capabilities } from './data/siteContent';
 import { submitInquiry } from './lib/api';
 
@@ -20,6 +21,19 @@ const iconMap = {
 };
 
 function App() {
+  const isMuxOSPage = window.location.pathname.replace(/\/+$/, '') === '/muxos';
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach((target) => target.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, [isMuxOSPage]);
   const [form, setForm] = useState({ name: '', email: '', company: '', subject: 'General inquiry', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -38,6 +52,7 @@ function App() {
     }
   }
 
+  if (isMuxOSPage) return <MuxOSPage />;
   return (
     <>
       <Navbar />
@@ -63,7 +78,7 @@ function App() {
           <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE <ArrowDown size={14} /></a>
         </section>
 
-        <section className="intro-section section-pad" id="about">
+        <section className="intro-section section-pad" id="about" data-scroll-reveal>
           <div className="container intro-grid">
             <div className="section-kicker"><span>01 / WHO WE ARE</span><i /></div>
             <div className="intro-copy">
@@ -78,7 +93,7 @@ function App() {
           </div>
         </section>
 
-        <section className="products-section section-pad" id="products">
+        <section className="products-section section-pad" id="products" data-scroll-reveal>
           <div className="container">
             <div className="section-heading">
               <div><div className="section-kicker"><span>02 / WHAT WE MAKE</span><i /></div><p className="overline">A world of electronics</p><h2>One ecosystem.<br /><em>Many possibilities.</em></h2></div>
@@ -88,7 +103,7 @@ function App() {
               {productGroups.map((group) => {
                 const Icon = iconMap[group.icon as keyof typeof iconMap];
                 return (
-                  <article className="product-card" key={group.number}>
+                  <article className="product-card" key={group.number} data-scroll-reveal>
                     <div className="product-card-top"><span>{group.number} / 06</span><Icon size={25} strokeWidth={1.5} /></div>
                     <h3>{group.title}</h3>
                     <p>{group.description}</p>
@@ -102,13 +117,13 @@ function App() {
           </div>
         </section>
 
-        <section className="capabilities-section section-pad" id="capabilities">
+        <section className="capabilities-section section-pad" id="capabilities" data-scroll-reveal>
           <div className="container">
             <div className="section-kicker"><span>03 / HOW WE WORK</span><i /></div>
             <div className="capabilities-layout">
               <div className="capabilities-heading"><p className="overline">Beyond the product</p><h2>Built on ideas.<br /><em>Driven by engineering.</em></h2><p>Technology is more than hardware. It is the thinking, process and partnerships behind every useful product.</p><a href="#contact" className="inline-link">Discuss a partnership <ArrowUpRight size={16} /></a></div>
               <div className="capability-list">
-                {capabilities.map((item) => <div className="capability-item" key={item.index}><span>{item.index}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><ChevronRight size={19} /></div>)}
+                {capabilities.map((item) => <div className="capability-item" key={item.index} data-scroll-reveal><span>{item.index}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><ChevronRight size={19} /></div>)}
               </div>
             </div>
             <div className="principles-strip">
@@ -120,7 +135,33 @@ function App() {
           </div>
         </section>
 
-        <section className="story-section section-pad" id="story">
+        
+        <section className="software-section section-pad" id="software" data-scroll-reveal>
+          <div className="container">
+            <div className="section-kicker"><span>04 / SOFTWARE & PLATFORMS</span><i /></div>
+            <div className="software-heading">
+              <div><p className="overline">Beyond hardware</p><h2>We build the<br /><em>software behind it.</em></h2></div>
+              <p className="section-side-copy">XMR’s work also extends into software, operating systems and developer-focused technology. Explore the platforms in our growing software ecosystem.</p>
+            </div>
+            <div className="software-grid">
+              <article className="software-card muxos-card">
+                <div className="software-card-top"><span>01 / OPERATING SYSTEM</span><MonitorCog size={25} /></div>
+                <div className="software-mark">MUX<span>OS</span></div>
+                <h3>A Linux experience shaped by XMR.</h3>
+                <p>MUX OS is XMR’s Debian-based operating system project, focused on a clean foundation, a purposeful desktop experience and room to make the system your own.</p>
+                <a className="software-link" href="/muxos">Explore MUX OS <ArrowUpRight size={17} /></a>
+              </article>
+              <article className="software-card xmrlab-card">
+                <div className="software-card-top"><span>02 / SOFTWARE & ENGINEERING</span><Code2 size={25} /></div>
+                <div className="software-mark">XMR<span>LAB</span></div>
+                <h3>Experiments, tools and software.</h3>
+                <p>XMR Lab is part of the software side of the XMR ecosystem. Visit its website to explore the project and its work.</p>
+                <a className="software-link" href="https://xmrlablandingpage.onrender.com/" target="_blank" rel="noreferrer">Visit XMR Lab <ExternalLink size={16} /></a>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section className="story-section section-pad" id="story" data-scroll-reveal>
           <div className="container story-grid">
             <div className="story-visual">
               <div className="story-visual-inner"><Factory size={56} strokeWidth={1} /><span>THE XMR STORY</span><strong>BUILDING<br />WHAT'S NEXT.</strong><small>BANGLADESH · {company.founded.toUpperCase()}</small></div>
@@ -137,7 +178,7 @@ function App() {
           </div>
         </section>
 
-        <section className="contact-section section-pad" id="contact">
+        <section className="contact-section section-pad" id="contact" data-scroll-reveal>
           <div className="container contact-grid">
             <div className="contact-copy">
               <div className="section-kicker"><span>05 / CONTACT</span><i /></div>
