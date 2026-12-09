@@ -1,4 +1,5 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response } from 'express';
+import { NexusError, successResponse } from 'nexus-backend';
 import { z } from 'zod';
 import { Inquiry } from '../models/Inquiry.js';
 
@@ -10,20 +11,18 @@ const inquiryInput = z.object({
   message: z.string().trim().min(10).max(5000),
 });
 
-export async function createInquiry(req: Request, res: Response, next: NextFunction) {
-  try {
-    const parsed = inquiryInput.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({
-        message: 'Please check the submitted information.',
-        errors: parsed.error.flatten().fieldErrors,
-      });
-      return;
-    }
-
-    await Inquiry.create(parsed.data);
-    res.status(201).json({ message: 'Your inquiry has been received.' });
-  } catch (error) {
-    next(error);
+export async function createInquiry(req: Request, res: Response): Promise<void> {
+  const parsed = inquiryInput.safeParse(req.body);
+  if (!parsed.success) {
+    throw new NexusError(
+      'Please check the submitted information.',
+      400,
+      parsed.error.flatten().fieldErrors,
+    );
   }
+
+  const inquiry = await Inquiry.create(parsed.data);
+  res.status(201).json(
+    successResponse({ id: inquiry.id }, 'Your inquiry has been received.'),
+  );
 }

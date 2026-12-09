@@ -1,8 +1,9 @@
 {
-  "name": "frontend",
+  "name": "xmr-electronics-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
@@ -10,7 +11,9 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "axios": "^1.16.1",
     "lucide-react": "^0.468.0",
+    "nexus-frontend": "^1.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
