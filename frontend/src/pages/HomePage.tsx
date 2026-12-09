@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import HeroScene from '../components/HeroScene';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, ArrowLeft, Cpu, CircuitBoard, Smartphone,
+  ArrowDown, ArrowRight, ArrowUpRight, Cpu, CircuitBoard, Smartphone,
   Network, House, Zap, Globe2, ShieldCheck, Send, CheckCircle2,
   Factory, Lightbulb, Boxes, ChevronRight, Code2, ExternalLink, MonitorCog
 } from 'lucide-react';
