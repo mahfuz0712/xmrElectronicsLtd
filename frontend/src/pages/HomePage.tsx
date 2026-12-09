@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import HeroScene from './components/HeroScene';
+import HeroScene from '../components/HeroScene';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, ArrowLeft, Cpu, CircuitBoard, Smartphone,
   Network, House, Zap, Globe2, ShieldCheck, Send, CheckCircle2,
@@ -7,8 +7,8 @@ import {
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { company, productGroups, capabilities } from './data/siteContent';
-import { submitInquiry } from './lib/api';
+import { company, productGroups, capabilities } from '../data/siteContent';
+import { submitInquiry } from '../lib/api';
 
 const iconMap = {
   cpu: Cpu,
@@ -29,7 +29,6 @@ const leadershipProfiles = [
 ];
 
 export default function HomePage() {
-  const isMuxOSPage = false;
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -41,7 +40,7 @@ export default function HomePage() {
     }), { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, [isMuxOSPage]);
+  }, []);
   const [form, setForm] = useState({ name: '', email: '', company: '', subject: 'General inquiry', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
