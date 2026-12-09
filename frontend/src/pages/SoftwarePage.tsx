@@ -1,0 +1,3 @@
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+export default function SoftwarePage(){return <><Navbar/><main className="intro-section section-pad"><div className="container intro-grid"><div className="section-kicker"><span>04 / SOFTWARE</span><i/></div><div className="intro-copy"><p className="overline">XMR ELECTRONICS LTD</p><h1>Software & Platforms</h1><div className="intro-bottom"><p>XMR also develops software and operating-system projects. Explore MUX OS and XMR Lab.</p></div><p><a className='inline-link' href='/muxos'>Explore MUX OS ↗</a> · <a className='inline-link' href='https://xmrlablandingpage.onrender.com/'>XMR Lab ↗</a></p></div></div></main><Footer/></>;}
