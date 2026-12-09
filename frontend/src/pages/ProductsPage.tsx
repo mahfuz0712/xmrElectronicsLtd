@@ -1,0 +1,3 @@
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+export default function ProductsPage(){return <><Navbar/><main className="intro-section section-pad"><div className="container intro-grid"><div className="section-kicker"><span>02 / PRODUCTS</span><i/></div><div className="intro-copy"><p className="overline">XMR ELECTRONICS LTD</p><h1>Products & Solutions</h1><div className="intro-bottom"><p>Explore XMR’s product vision across computing, components, mobile devices, networking, home electronics and power infrastructure.</p></div></div></div></main><Footer/></>;}
