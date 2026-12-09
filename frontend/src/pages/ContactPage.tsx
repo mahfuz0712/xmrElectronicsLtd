@@ -1,0 +1,3 @@
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+export default function ContactPage(){return <><Navbar/><main className="intro-section section-pad"><div className="container intro-grid"><div className="section-kicker"><span>05 / CONTACT</span><i/></div><div className="intro-copy"><p className="overline">XMR ELECTRONICS LTD</p><h1>Contact XMR</h1><div className="intro-bottom"><p>Talk to our team about product inquiries, business partnerships, distribution or other opportunities.</p></div><p>Bangladesh</p></div></div></main><Footer/></>;}
