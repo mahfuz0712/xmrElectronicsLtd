@@ -1401,3 +1401,165 @@ p {
         animation: none !important
     }
 }
+
+/* --------------------------------------------------------------------------
+   MUX visual system — pure black, electric cyan, restrained glow.
+   Keep this section last so the complete site follows one coherent palette.
+   -------------------------------------------------------------------------- */
+:root {
+    color-scheme: dark;
+    --bg: #000000;
+    --panel: #03090c;
+    --panel2: #061116;
+    --line: rgba(0, 217, 245, .22);
+    --muted: #75aeb8;
+    --text: #d9fbff;
+    --cyan: #00d9f5;
+    --cyan2: #67efff;
+    --orange: #00d9f5;
+    background: #000;
+    color: var(--text);
+}
+
+html, body, #root { background: #000; color: var(--text); }
+body { background: #000; }
+::selection { background: rgba(0, 217, 245, .32); color: #fff; }
+
+.site-header {
+    background: rgba(0, 0, 0, .94);
+    border-bottom-color: rgba(0, 217, 245, .2);
+}
+.brand-copy small,
+.nav-links > a { color: #83b6bf; }
+.nav-links > a:hover,
+.footer-column a:hover { color: var(--cyan2); }
+.nav-cta, .nav-mobile-cta {
+    color: var(--cyan);
+    border-color: rgba(0, 217, 245, .55);
+}
+.nav-cta:hover { background: rgba(0, 217, 245, .12); box-shadow: 0 0 22px rgba(0, 217, 245, .12); }
+
+.hero {
+    background:
+      radial-gradient(ellipse at 76% 48%, rgba(0, 217, 245, .12), transparent 42%),
+      radial-gradient(ellipse at 58% 85%, rgba(0, 91, 112, .12), transparent 48%),
+      #000;
+    border-bottom-color: var(--line);
+}
+.hero-grid {
+    background-image:
+      linear-gradient(rgba(0, 217, 245, .025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 217, 245, .025) 1px, transparent 1px);
+    opacity: .35;
+}
+.hero-glow { background: rgba(0, 217, 245, .09); }
+.eyebrow, .section-kicker { color: #79aeb8; }
+.hero-description,
+.intro-bottom p,
+.capabilities-heading > p:not(.overline),
+.story-copy > p:not(.overline),
+.contact-copy > p:not(.overline),
+.section-side-copy { color: #83aeb6; }
+.hero-meta span, .scroll-cue { color: #6f9da6; }
+.hero-meta strong, .overline, .section-kicker i,
+.eyebrow-line, .hero h1 span, .intro-copy h2 em,
+.section-heading h2 em, .capabilities-heading h2 em,
+.story-copy h2 em, .contact-copy h2 em { color: var(--cyan); }
+.orbit { border-color: rgba(0, 217, 245, .22); }
+.cube-face {
+    border-color: rgba(0, 217, 245, .72);
+    background: linear-gradient(145deg, rgba(0, 217, 245, .16), rgba(0, 18, 24, .34));
+}
+.art-label, .art-coordinate { color: rgba(103, 239, 255, .72); }
+
+.intro-section, .products-section, .story-section,
+.footer { background: #000; }
+.capabilities-section, .contact-section { background: #02080b; }
+.product-grid { border-color: var(--line); }
+.product-card {
+    border-color: var(--line);
+    background: linear-gradient(145deg, rgba(0, 217, 245, .045), rgba(0, 0, 0, .15));
+}
+.product-card:hover { background: rgba(0, 217, 245, .075); }
+.product-card-top { color: #6fa4ad; }
+.product-card > p, .capability-item p { color: #80aab3; }
+.product-tags span {
+    color: #a5d6dd;
+    border-color: rgba(0, 217, 245, .24);
+    background: rgba(0, 217, 245, .025);
+}
+.product-note, .story-index { color: #638f98; }
+.capability-item { border-color: var(--line); }
+.capability-item > span { color: var(--cyan); }
+.capability-item > svg { color: #4d9aa7; }
+.principles-strip { border-color: var(--line); }
+.principles-strip > div { color: #a5d6dd; border-color: var(--line); }
+.story-visual {
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(0, 217, 245, .14), transparent 56%),
+      linear-gradient(145deg, #061116, #000);
+    border-color: rgba(0, 217, 245, .28);
+}
+.story-visual:before, .story-visual:after { border-color: rgba(0, 217, 245, .18); }
+.story-visual-inner > span, .story-facts span,
+.founder-row span, .founder-row p { color: #79a8b1; }
+.founder-avatar { background: rgba(0, 217, 245, .12); color: var(--cyan); }
+.story-facts { border-color: var(--line); }
+
+.contact-detail > span { color: #6f9da6; }
+.contact-form {
+    background: #040d11;
+    border-color: var(--line);
+}
+.form-heading { color: #a5d6dd; border-color: var(--line); }
+.contact-form label { color: #a5d6dd; }
+.contact-form input, .contact-form textarea, .contact-form select {
+    background: #000;
+    border-color: rgba(0, 217, 245, .22);
+    color: #e2fbff;
+}
+.contact-form input:focus, .contact-form textarea:focus,
+.contact-form select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(0, 217, 245, .1);
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder,
+.optional, .form-privacy { color: #5f929c; }
+.form-feedback.success {
+    color: #80efff;
+    background: rgba(0, 217, 245, .09);
+    border: 1px solid rgba(0, 217, 245, .2);
+}
+.form-feedback.error {
+    color: #ff9fa8;
+    background: rgba(255, 65, 95, .08);
+}
+.button-primary {
+    background: var(--cyan);
+    color: #001014;
+    box-shadow: 0 0 18px rgba(0, 217, 245, .16);
+}
+.button-primary:hover {
+    background: var(--cyan2);
+    box-shadow: 0 0 26px rgba(0, 217, 245, .28);
+}
+.text-link, .inline-link { color: #c5f6fc; }
+.text-link:hover, .inline-link:hover { color: var(--cyan); }
+
+.closing-band { background: var(--cyan); color: #001014; }
+.footer { background: #000; border-top: 1px solid rgba(0, 217, 245, .2); }
+.footer-brand-col > p { color: #79a8b1; }
+.social-links a { color: #8fcbd4; border-color: var(--line); }
+.social-links a:hover { color: var(--cyan); border-color: var(--cyan); }
+.footer-column h4 { color: #c8f5fa; }
+.footer-column > a, .footer-contact > span { color: #79a8b1; }
+.footer-bottom { border-color: var(--line); color: #628e97; }
+
+.menu-toggle { color: var(--cyan); }
+@media(max-width:680px) {
+    .nav-links {
+        background: #000;
+        border-bottom-color: var(--line);
+    }
+    .menu-toggle { color: var(--cyan); }
+}
