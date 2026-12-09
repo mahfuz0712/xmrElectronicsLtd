@@ -33,6 +33,10 @@ services:
     rootDir: frontend
     buildCommand: corepack enable && pnpm install --no-frozen-lockfile && pnpm build
     staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
     envVars:
       - key: VITE_API_URL
         value: https://xmr-electronics-api.onrender.com/api
