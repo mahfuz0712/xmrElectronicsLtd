@@ -5,8 +5,8 @@ import {
   Network, House, Zap, Globe2, ShieldCheck, Send, CheckCircle2,
   Factory, Lightbulb, Boxes, ChevronRight, Code2, ExternalLink, MonitorCog
 } from 'lucide-react';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import { company, productGroups, capabilities } from '../data/siteContent';
 import { submitInquiry } from '../lib/api';
 
