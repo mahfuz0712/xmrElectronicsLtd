@@ -1645,15 +1645,15 @@ html,body,#root{width:100%;min-height:100%;background:#000!important;color:#e2e8
 @media(prefers-reduced-motion:reduce){[data-scroll-reveal]{opacity:1;transform:none;transition:none}.software-card,.software-link{transition:none}}
 
 
-/* Give the footer brand mark a little more presence without changing the navbar logo. */
+/* Larger footer brand mark; keep the navbar dimensions unchanged. */
 .footer-brand-col .brand-logo {
-  width: 205px;
-  height: 62px;
+  width: 260px;
+  height: 78px;
 }
 
 @media (max-width: 680px) {
   .footer-brand-col .brand-logo {
-    width: 185px;
-    height: 58px;
+    width: 225px;
+    height: 68px;
   }
 }
