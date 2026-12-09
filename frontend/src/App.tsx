@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import HeroScene from './components/HeroScene';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Cpu, CircuitBoard, Smartphone,
   Network, House, Zap, Globe2, ShieldCheck, Send, CheckCircle2,
@@ -58,15 +59,7 @@ function App() {
               <div><strong>03</strong><span>Built with<br />purpose</span></div>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="core-cube"><div className="cube-face cube-front">XMR</div><div className="cube-face cube-side" /><div className="cube-face cube-top" /></div>
-            <span className="art-label art-label-one">ELECTRONICS / 01</span>
-            <span className="art-label art-label-two">BUILT FOR TOMORROW</span>
-            <span className="art-coordinate">23°48' N<br />90°24' E</span>
-          </div>
+          <HeroScene />
           <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE <ArrowDown size={14} /></a>
         </section>
 
