@@ -3,6 +3,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import Logo from './Logo';
 
 const links = [
+  ['Home', '/'],
   ['About', '/about'],
   ['Products', '/products'],
   ['Technology', '/technology'],
