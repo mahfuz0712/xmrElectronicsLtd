@@ -4,8 +4,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-const ELECTRIC_BLUE = 0x0757ff;
-const DEEP_BLUE = 0x002dba;
+const ELECTRIC_BLUE = 0xc4a66a;
+const DEEP_BLUE = 0x385568;
 
 function makeCircuitTrace(points: THREE.Vector3[], material: THREE.Material) {
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
@@ -70,7 +70,7 @@ export default function HeroScene() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x00030c, 0.045);
+    scene.fog = new THREE.FogExp2(0x071018, 0.045);
 
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     camera.position.set(0.15, 0.25, 10.8);
@@ -88,14 +88,14 @@ export default function HeroScene() {
     const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 1.35, 0.72, 0.12);
     composer.addPass(bloom);
 
-    scene.add(new THREE.AmbientLight(0x18356f, 1.5));
-    const keyLight = new THREE.PointLight(0x0757ff, 95, 18, 2);
+    scene.add(new THREE.AmbientLight(0x456474, 1.5));
+    const keyLight = new THREE.PointLight(0xc4a66a, 95, 18, 2);
     keyLight.position.set(1.8, 3.5, 4.5);
     scene.add(keyLight);
-    const rimLight = new THREE.PointLight(0x0038c8, 85, 16, 2);
+    const rimLight = new THREE.PointLight(0x29495a, 85, 16, 2);
     rimLight.position.set(-4, -1.8, -2);
     scene.add(rimLight);
-    const whiteLight = new THREE.DirectionalLight(0x9bbaff, 2.2);
+    const whiteLight = new THREE.DirectionalLight(0xc1d0d2, 2.2);
     whiteLight.position.set(-2, 4, 7);
     scene.add(whiteLight);
 
@@ -110,10 +110,10 @@ export default function HeroScene() {
     world.add(board);
 
     const boardMaterial = new THREE.MeshStandardMaterial({
-      color: 0x030a19,
+      color: 0x08131b,
       metalness: 0.92,
       roughness: 0.29,
-      emissive: 0x00103f,
+      emissive: 0x172b34,
       emissiveIntensity: 0.45,
     });
     const boardBase = new THREE.Mesh(new THREE.BoxGeometry(6.6, 4.25, 0.24), boardMaterial);
@@ -121,7 +121,7 @@ export default function HeroScene() {
 
     const boardEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(6.6, 4.25, 0.24)),
-      new THREE.LineBasicMaterial({ color: 0x0757ff, transparent: true, opacity: 0.8 }),
+      new THREE.LineBasicMaterial({ color: 0xc4a66a, transparent: true, opacity: 0.8 }),
     );
     boardEdges.position.z = 0.01;
     board.add(boardEdges);
@@ -136,7 +136,7 @@ export default function HeroScene() {
       transparent: true,
       opacity: 0.62,
     });
-    const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0x3d7dff });
+    const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0xd0b477 });
     const traceGroup = new THREE.Group();
     traceGroup.position.z = 0.135;
     board.add(traceGroup);
@@ -179,17 +179,17 @@ export default function HeroScene() {
     board.add(processor);
 
     const metalMaterial = new THREE.MeshStandardMaterial({
-      color: 0x111c34,
+      color: 0x172630,
       metalness: 1,
       roughness: 0.2,
-      emissive: 0x001b62,
+      emissive: 0x2b3d43,
       emissiveIntensity: 0.65,
     });
     const edgeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x061a48,
+      color: 0x263e49,
       metalness: 0.94,
       roughness: 0.22,
-      emissive: 0x064bff,
+      emissive: 0xc4a66a,
       emissiveIntensity: 1.35,
     });
     const baseLayer = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 0.26), metalMaterial);
@@ -202,10 +202,10 @@ export default function HeroScene() {
     const chipTop = new THREE.Mesh(
       new THREE.BoxGeometry(1.68, 1.68, 0.18),
       new THREE.MeshStandardMaterial({
-        color: 0x030b1b,
+        color: 0x0b171e,
         metalness: 0.82,
         roughness: 0.25,
-        emissive: 0x001c67,
+        emissive: 0x4a4433,
         emissiveIntensity: 0.75,
       }),
     );
@@ -214,7 +214,7 @@ export default function HeroScene() {
 
     const chipOutline = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(1.7, 1.7, 0.19)),
-      new THREE.LineBasicMaterial({ color: 0x397aff, transparent: true, opacity: 0.95 }),
+      new THREE.LineBasicMaterial({ color: 0xdfc58f, transparent: true, opacity: 0.95 }),
     );
     chipOutline.position.z = 0.4;
     processor.add(chipOutline);
@@ -231,10 +231,10 @@ export default function HeroScene() {
 
     // Gold-blue pins around the processor package.
     const pinMaterial = new THREE.MeshStandardMaterial({
-      color: 0x285dff,
+      color: 0x9c8050,
       metalness: 0.9,
       roughness: 0.24,
-      emissive: 0x003bff,
+      emissive: 0xc4a66a,
       emissiveIntensity: 0.8,
     });
     const pinGeometry = new THREE.BoxGeometry(0.075, 0.12, 0.07);
@@ -256,12 +256,12 @@ export default function HeroScene() {
     orbitGroup.position.set(0.15, 0.12, 0.45);
     world.add(orbitGroup);
     const orbitMaterial = new THREE.MeshBasicMaterial({
-      color: 0x0757ff,
+      color: 0xc4a66a,
       transparent: true,
       opacity: 0.72,
     });
     const orbitGlowMaterial = new THREE.MeshBasicMaterial({
-      color: 0x236cff,
+      color: 0x8b7650,
       transparent: true,
       opacity: 0.34,
     });
@@ -280,10 +280,10 @@ export default function HeroScene() {
     });
 
     const satelliteMaterial = new THREE.MeshStandardMaterial({
-      color: 0x071a45,
+      color: 0x263d48,
       metalness: 0.92,
       roughness: 0.18,
-      emissive: 0x0757ff,
+      emissive: 0xc4a66a,
       emissiveIntensity: 1.4,
     });
     const satellites: THREE.Mesh[] = [];
@@ -309,7 +309,7 @@ export default function HeroScene() {
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
     particleGeometry.setAttribute('aSize', new THREE.BufferAttribute(particleSizes, 1));
     const particleMaterial = new THREE.PointsMaterial({
-      color: 0x397aff,
+      color: 0xdfc58f,
       size: 0.025,
       transparent: true,
       opacity: 0.72,
@@ -323,10 +323,10 @@ export default function HeroScene() {
     const debrisGroup = new THREE.Group();
     world.add(debrisGroup);
     const debrisMaterial = new THREE.MeshStandardMaterial({
-      color: 0x07132a,
+      color: 0x101f28,
       metalness: 0.86,
       roughness: 0.3,
-      emissive: 0x002b9c,
+      emissive: 0x4a4433,
       emissiveIntensity: 0.55,
       wireframe: false,
     });
@@ -351,7 +351,7 @@ export default function HeroScene() {
     }
 
     // A faint perspective grid gives the scene a technical horizon.
-    const grid = new THREE.GridHelper(18, 42, 0x0637a9, 0x061c50);
+    const grid = new THREE.GridHelper(18, 42, 0x355361, 0x1b303b);
     grid.position.set(0, -2.75, -2.8);
     grid.material.transparent = true;
     grid.material.opacity = 0.2;
