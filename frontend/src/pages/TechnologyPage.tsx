@@ -1,0 +1,3 @@
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+export default function TechnologyPage(){return <><Navbar/><main className="intro-section section-pad"><div className="container intro-grid"><div className="section-kicker"><span>03 / TECHNOLOGY</span><i/></div><div className="intro-copy"><p className="overline">XMR ELECTRONICS LTD</p><h1>Technology & Capabilities</h1><div className="intro-bottom"><p>Our work spans product development, electronics manufacturing, quality and reliability, and technology partnerships.</p></div></div></div></main><Footer/></>;}
