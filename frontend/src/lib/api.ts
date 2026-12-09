@@ -1,21 +1,32 @@
+import { createNexusClient, isNexusError } from 'nexus-frontend';
+
 const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
-export async function submitInquiry(payload: {
+const api = createNexusClient({
+  baseURL: API_BASE,
+  timeout: 15000,
+  headers: { 'Content-Type': 'application/json' },
+});
+
+export interface InquiryPayload {
   name: string;
   email: string;
   company?: string;
   subject: string;
   message: string;
-}) {
-  const response = await fetch(`${API_BASE}/inquiries`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+}
 
-  const data = (await response.json()) as { message?: string };
-  if (!response.ok) {
-    throw new Error(data.message || 'Unable to send your message. Please try again.');
+export async function submitInquiry(payload: InquiryPayload) {
+  try {
+    const response = await api.post<{ id: string }, { data: InquiryPayload }>(
+      '/inquiries',
+      payload,
+    );
+    return response.data.data;
+  } catch (error) {
+    if (isNexusError(error)) {
+      throw new Error(error.message);
+    }
+    throw new Error('Unable to send your message. Please try again.');
   }
-  return data;
 }
