@@ -275,7 +275,7 @@ export default function HeroScene() {
         new THREE.TorusGeometry(spec.radius, spec.tube, 8, 180),
         index === 1 ? orbitGlowMaterial : orbitMaterial,
       );
-      ring.rotation.set(...spec.rotation);
+      ring.rotation.set(spec.rotation[0], spec.rotation[1], spec.rotation[2]);
       orbitGroup.add(ring);
     });
 
