@@ -152,7 +152,7 @@ function App() {
               <h2>Have a project<br />in <em>mind?</em></h2>
               <p>Talk to our team about product inquiries, business partnerships, distribution or other opportunities.</p>
               <div className="contact-detail"><span>LOCATION</span><strong>Bangladesh</strong></div>
-              <div className="contact-detail"><span>EMAIL</span><strong>{company.email}</strong></div>
+              {company.email && <div className="contact-detail"><span>EMAIL</span><strong>{company.email}</strong></div>}
             </div>
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-heading"><span>YOUR MESSAGE</span><Send size={18} /></div>

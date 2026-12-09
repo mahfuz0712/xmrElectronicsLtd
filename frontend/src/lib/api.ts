@@ -18,10 +18,7 @@ export interface InquiryPayload {
 
 export async function submitInquiry(payload: InquiryPayload) {
   try {
-    const response = await api.post<{ id: string }, { data: InquiryPayload }>(
-      '/inquiries',
-      payload,
-    );
+    const response = await api.post<{ id: string }>('/inquiries', payload);
     return response.data.data;
   } catch (error) {
     if (isNexusError(error)) {

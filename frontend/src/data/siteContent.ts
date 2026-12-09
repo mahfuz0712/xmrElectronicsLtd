@@ -5,7 +5,7 @@ export const company = {
   description:
     'A Bangladesh-based electronics manufacturing company focused on building the devices, components and connected systems that move everyday life forward.',
   location: 'Bangladesh',
-  email: 'hello@xmrelectronics.com', // Replace with the official company email before launch.
+  email: '', // Add the official company email before launch.
   phone: '', // Add an official phone number before launch.
   address: '', // Add the registered / office address before launch.
   founded: 'Year to be announced',
