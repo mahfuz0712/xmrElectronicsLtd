@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight, Palette } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Palette, Sun, Moon } from 'lucide-react';
 import Logo from './Logo';
 
 const links = [
@@ -21,6 +21,11 @@ const themes = [
   { value: 'neon-red', label: 'Neon Red' },
 ];
 
+function getInitialMode() {
+  if (typeof window === 'undefined') return 'dark';
+  return window.localStorage.getItem('xmr-mode') === 'light' ? 'light' : 'dark';
+}
+
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'xmr';
   const saved = window.localStorage.getItem('xmr-theme');
@@ -30,11 +35,17 @@ function getInitialTheme() {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(getInitialTheme);
+  const [mode, setMode] = useState(getInitialMode);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem('xmr-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.mode = mode;
+    window.localStorage.setItem('xmr-mode', mode);
+  }, [mode]);
 
   return (
     <header className="site-header">
@@ -56,6 +67,10 @@ export default function Navbar() {
             ))}
           </select>
         </label>
+        <button className="nav-mode-toggle" type="button" onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')} aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={mode === 'dark' ? 'Light mode' : 'Dark mode'}>
+          {mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          <span>{mode === 'dark' ? 'Dark' : 'Light'}</span>
+        </button>
         <a className="nav-cta" href="/contact">Let’s talk <ArrowUpRight size={16} /></a>
         <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>
           {open ? <X /> : <Menu />}
