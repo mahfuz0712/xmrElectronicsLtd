@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import HeroScene from './components/HeroScene';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Cpu, CircuitBoard, Smartphone,
+  ArrowDown, ArrowRight, ArrowUpRight, ArrowLeft, Cpu, CircuitBoard, Smartphone,
   Network, House, Zap, Globe2, ShieldCheck, Send, CheckCircle2,
   Factory, Lightbulb, Boxes, ChevronRight, Code2, ExternalLink, MonitorCog
 } from 'lucide-react';
@@ -19,6 +19,68 @@ const iconMap = {
   home: House,
   zap: Zap,
 };
+
+const leadershipProfiles = [
+  { id: 'adrian-cole', name: 'Adrian Cole', role: 'Founder & Chairman', region: 'Global Strategy', division: 'Office of the Chairman', bio: 'Sets the long-term direction and guides the company’s mission, values and strategic priorities.', image: 'https://randomuser.me/api/portraits/men/32.jpg', code: 'XMR / 001', expertise: ['Corporate strategy', 'Business leadership', 'Governance'], responsibilities: ['Defines long-term corporate direction', 'Chairs board-level strategy discussions', 'Guides company mission and governance'] },
+  { id: 'nadia-rahman', name: 'Nadia Rahman', role: 'Chief Executive Officer', region: 'Executive Office', division: 'Executive Management', bio: 'Leads company operations, business growth and the execution of XMR’s corporate strategy.', image: 'https://randomuser.me/api/portraits/women/44.jpg', code: 'XMR / 002', expertise: ['Executive leadership', 'Operations', 'Business development'], responsibilities: ['Leads day-to-day company management', 'Coordinates executive leadership', 'Executes board-approved strategy'] },
+  { id: 'ethan-brooks', name: 'Ethan Brooks', role: 'Chief Technology Officer', region: 'Technology & R&D', division: 'Technology Office', bio: 'Oversees engineering, product development, software platforms and technology architecture.', image: 'https://randomuser.me/api/portraits/men/46.jpg', code: 'XMR / 003', expertise: ['Product engineering', 'Software platforms', 'Research & development'], responsibilities: ['Sets technical direction and architecture', 'Oversees engineering and R&D', 'Guides product technology decisions'] },
+  { id: 'farhan-ahmed', name: 'Farhan Ahmed', role: 'Country Manager — Bangladesh', region: 'Bangladesh Operations', division: 'Country Management', bio: 'Coordinates local operations, partnerships, market development and regional execution.', image: 'https://randomuser.me/api/portraits/men/75.jpg', code: 'XMR / 004', expertise: ['Market development', 'Partnerships', 'Regional operations'], responsibilities: ['Coordinates Bangladesh operations', 'Develops local business partnerships', 'Supports regional market execution'] },
+  { id: 'olivia-bennett', name: 'Olivia Bennett', role: 'Director of Operations', region: 'Operations & Supply Chain', division: 'Operations Directorate', bio: 'Works across delivery, operational planning, quality processes and organizational efficiency.', image: 'https://randomuser.me/api/portraits/women/68.jpg', code: 'XMR / 005', expertise: ['Operations planning', 'Supply chain', 'Quality systems'], responsibilities: ['Oversees operational planning', 'Coordinates delivery and supply chain processes', 'Improves quality and efficiency'] },
+  { id: 'daniel-kim', name: 'Daniel Kim', role: 'Board Director', region: 'Board of Directors', division: 'Board Secretariat', bio: 'Contributes independent perspective, governance oversight and guidance on sustainable growth.', image: 'https://randomuser.me/api/portraits/men/11.jpg', code: 'XMR / 006', expertise: ['Corporate governance', 'Risk oversight', 'Strategic review'], responsibilities: ['Contributes to board oversight', 'Reviews strategic priorities and risk', 'Supports accountable governance'] },
+];
+
+function LeadershipProfilePage({ person }: { person: typeof leadershipProfiles[number] }) {
+  return (
+    <>
+      <Navbar />
+      <main className="profile-database-page">
+        <div className="profile-database-top">
+          <div className="profile-database-top-inner">
+            <a href="/#leadership" className="profile-back-link"><ArrowLeft size={16} /> BACK TO LEADERSHIP</a>
+            <span> XMR ELECTRONICS / PEOPLE DIRECTORY</span>
+          </div>
+        </div>
+        <div className="profile-database container">
+          <div className="profile-database-title"><div><span className="overline">CORPORATE DIRECTORY / PERSONNEL RECORD</span><h1>Profile Database</h1></div><span className="profile-record-status">DEMO RECORD · ACTIVE</span></div>
+          <div className="profile-dossier">
+            <div className="profile-portrait-panel">
+              <img src={person.image} alt={person.name} />
+              <div className="profile-portrait-caption"><span>IDENTITY IMAGE</span><strong>{person.code}</strong></div>
+            </div>
+            <div className="profile-record-panel">
+              <div className="profile-record-heading"><span>PERSONNEL RECORD</span><span>RECORD ID: {person.code.replace('XMR / ', 'XMR-')}</span></div>
+              <div className="profile-person-name"><span>{person.role}</span><h2>{person.name}</h2><p>{person.division} <i /> {person.region}</p></div>
+              <section className="profile-data-section" id="overview">
+                <div className="profile-section-heading"><span>01 / OVERVIEW</span><span>GENERAL INFORMATION</span></div>
+                <div className="profile-data-grid">
+                  <div><span>FULL NAME</span><strong>{person.name}</strong></div>
+                  <div><span>POSITION</span><strong>{person.role}</strong></div>
+                  <div><span>DIVISION</span><strong>{person.division}</strong></div>
+                  <div><span>REGION / OFFICE</span><strong>{person.region}</strong></div>
+                  <div><span>RECORD TYPE</span><strong>Leadership profile</strong></div>
+                  <div><span>RECORD STATUS</span><strong className="profile-status-text">Illustrative demo</strong></div>
+                </div>
+              </section>
+              <section className="profile-data-section" id="career">
+                <div className="profile-section-heading"><span>02 / BIOGRAPHY</span><span>CAREER SUMMARY</span></div>
+                <p className="profile-biography">{person.bio}</p>
+                <div className="profile-expertise"><span>AREAS OF EXPERTISE</span><div>{person.expertise.map((item) => <span key={item}>{item}</span>)}</div></div>
+              </section>
+              <section className="profile-data-section" id="governance">
+                <div className="profile-section-heading"><span>03 / RESPONSIBILITIES</span><span>ROLE & GOVERNANCE</span></div>
+                <ul className="profile-responsibilities">{person.responsibilities.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ul>
+              </section>
+            </div>
+          </div>
+          <div className="profile-database-footer"><span>XMR ELECTRONICS LTD · PROFILE DATABASE</span><span>INTERNAL DIRECTORY VIEW / {person.code}</span></div>
+        </div>
+        <nav className="profile-database-tabs" aria-label="Profile sections"><a href="#overview">OVERVIEW</a><a href="#career">BIOGRAPHY</a><a href="#governance">RESPONSIBILITIES</a><a href="/#leadership">DIRECTORY <ArrowLeft size={13} /></a></nav>
+        <p className="profile-demo-note">DEMO CONTENT · This fictional profile is a layout example, not a verified company appointment.</p>
+      </main>
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   const isMuxOSPage = window.location.pathname.replace(/\/+$/, '') === '/muxos';
@@ -52,6 +114,7 @@ function App() {
     }
   }
 
+  if (activeProfile) return <LeadershipProfilePage person={activeProfile} />;
   if (isMuxOSPage) return <MuxOSPage />;
   return (
     <>
@@ -186,26 +249,20 @@ function App() {
               <p className="section-side-copy">Meet a sample of the leadership roles that shape the XMR ecosystem. These are illustrative demo profiles for the website layout, not verified company appointments.</p>
             </div>
             <div className="leadership-grid">
-              {[
-                { name: 'Adrian Cole', role: 'Founder & Chairman', region: 'Global Strategy', bio: 'Sets the long-term direction and guides the company’s mission, values and strategic priorities.', image: 'https://randomuser.me/api/portraits/men/32.jpg', code: 'XMR / 001' },
-                { name: 'Nadia Rahman', role: 'Chief Executive Officer', region: 'Executive Office', bio: 'Leads company operations, business growth and the execution of XMR’s corporate strategy.', image: 'https://randomuser.me/api/portraits/women/44.jpg', code: 'XMR / 002' },
-                { name: 'Ethan Brooks', role: 'Chief Technology Officer', region: 'Technology & R&D', bio: 'Oversees engineering, product development, software platforms and technology architecture.', image: 'https://randomuser.me/api/portraits/men/46.jpg', code: 'XMR / 003' },
-                { name: 'Farhan Ahmed', role: 'Country Manager — Bangladesh', region: 'Bangladesh Operations', bio: 'Coordinates local operations, partnerships, market development and regional execution.', image: 'https://randomuser.me/api/portraits/men/75.jpg', code: 'XMR / 004' },
-                { name: 'Olivia Bennett', role: 'Director of Operations', region: 'Operations & Supply Chain', bio: 'Works across delivery, operational planning, quality processes and organizational efficiency.', image: 'https://randomuser.me/api/portraits/women/68.jpg', code: 'XMR / 005' },
-                { name: 'Daniel Kim', role: 'Board Director', region: 'Board of Directors', bio: 'Contributes independent perspective, governance oversight and guidance on sustainable growth.', image: 'https://randomuser.me/api/portraits/men/11.jpg', code: 'XMR / 006' },
-              ].map((person) => (
-                <article className="leader-card" key={person.code}>
+              {leadershipProfiles.map((person) => (
+                <a className="leader-card" key={person.code} href={`/leadership/${person.id}`} aria-label={`Open ${person.name} profile`}>
                   <div className="leader-photo-wrap">
                     <img src={person.image} alt={`${person.name} — demo profile`} loading="lazy" />
                     <span className="leader-code">{person.code}</span>
+                    <span className="leader-open-record">OPEN PERSONNEL RECORD <ArrowUpRight size={14} /></span>
                   </div>
                   <div className="leader-info">
                     <span className="leader-region">{person.region}</span>
                     <h3>{person.name}</h3>
                     <p className="leader-role">{person.role}</p>
-                    <p className="leader-bio">{person.bio}</p>
+                    <span className="leader-view-profile">VIEW PROFILE <ArrowUpRight size={14} /></span>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
             <p className="leadership-disclaimer">DEMO CONTENT · Names, portraits and biographies are illustrative placeholders and should be replaced with approved company leadership information before publication.</p>
