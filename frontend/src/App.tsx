@@ -34,48 +34,62 @@ function LeadershipProfilePage({ person }: { person: typeof leadershipProfiles[n
     <>
       <Navbar />
       <main className="profile-database-page">
-        <div className="profile-database-top">
-          <div className="profile-database-top-inner">
-            <a href="/#leadership" className="profile-back-link"><ArrowLeft size={16} /> BACK TO LEADERSHIP</a>
-            <span> XMR ELECTRONICS / PEOPLE DIRECTORY</span>
+        <div className="profile-console container">
+          <header className="profile-console-header">
+            <a href="/#leadership" className="profile-console-brand">XMR <span>PERSONNEL SYSTEM</span></a>
+            <h1>Profile Database</h1>
+            <div className="profile-console-state"><i /> SECURE CONNECTION</div>
+          </header>
+          <div className="profile-console-toolbar">
+            <a href="/#leadership"><ArrowLeft size={14} /> DIRECTORY</a>
+            <span>PERSONNEL RECORD <b>/</b> {person.code}</span>
+            <span className="profile-console-classification">INTERNAL · DEMO DATA</span>
           </div>
-        </div>
-        <div className="profile-database container">
-          <div className="profile-database-title"><div><span className="overline">CORPORATE DIRECTORY / PERSONNEL RECORD</span><h1>Profile Database</h1></div><span className="profile-record-status">DEMO RECORD · ACTIVE</span></div>
-          <div className="profile-dossier">
-            <div className="profile-portrait-panel">
+          <div className="profile-console-main">
+            <section className="profile-console-portrait">
               <img src={person.image} alt={person.name} />
-              <div className="profile-portrait-caption"><span>IDENTITY IMAGE</span><strong>{person.code}</strong></div>
-            </div>
-            <div className="profile-record-panel">
-              <div className="profile-record-heading"><span>PERSONNEL RECORD</span><span>RECORD ID: {person.code.replace('XMR / ', 'XMR-')}</span></div>
-              <div className="profile-person-name"><span>{person.role}</span><h2>{person.name}</h2><p>{person.division} <i /> {person.region}</p></div>
-              <section className="profile-data-section" id="overview">
-                <div className="profile-section-heading"><span>01 / OVERVIEW</span><span>GENERAL INFORMATION</span></div>
-                <div className="profile-data-grid">
+              <div className="profile-console-photo-label"><span>IDENTITY RECORD</span><strong>{person.code}</strong></div>
+              <div className="profile-console-photo-corner">XMR / IDENTITY ARCHIVE</div>
+            </section>
+            <section className="profile-console-data">
+              <div className="profile-console-person">
+                <div><span className="profile-console-kicker">SUBJECT IDENTIFICATION</span><h2>{person.name}</h2><p>{person.role}</p></div>
+                <span className="profile-console-avatar">XMR</span>
+              </div>
+              <section className="profile-console-panel">
+                <div className="profile-console-panel-title"><span>ASSETS</span><span>01 ATTACHMENT</span></div>
+                <div className="profile-console-asset"><span className="profile-console-file">IMG</span><div><strong>{person.name.toLowerCase().replaceAll(' ', '_')}_portrait.jpg</strong><small>IDENTITY IMAGE · PROFILE ARCHIVE</small></div><span className="profile-console-file-state">VERIFIED</span></div>
+              </section>
+              <section className="profile-console-panel">
+                <div className="profile-console-panel-title"><span>INFORMATION</span><span>GENERAL</span></div>
+                <div className="profile-console-info">
                   <div><span>FULL NAME</span><strong>{person.name}</strong></div>
-                  <div><span>POSITION</span><strong>{person.role}</strong></div>
+                  <div><span>DESIGNATION</span><strong>{person.role}</strong></div>
                   <div><span>DIVISION</span><strong>{person.division}</strong></div>
                   <div><span>REGION / OFFICE</span><strong>{person.region}</strong></div>
-                  <div><span>RECORD TYPE</span><strong>Leadership profile</strong></div>
-                  <div><span>RECORD STATUS</span><strong className="profile-status-text">Illustrative demo</strong></div>
+                  <div><span>RECORD ID</span><strong>{person.code}</strong></div>
+                  <div><span>STATUS</span><strong className="profile-console-live">DEMO PROFILE</strong></div>
                 </div>
               </section>
-              <section className="profile-data-section" id="career">
-                <div className="profile-section-heading"><span>02 / BIOGRAPHY</span><span>CAREER SUMMARY</span></div>
-                <p className="profile-biography">{person.bio}</p>
-                <div className="profile-expertise"><span>AREAS OF EXPERTISE</span><div>{person.expertise.map((item) => <span key={item}>{item}</span>)}</div></div>
+              <section className="profile-console-panel">
+                <div className="profile-console-panel-title"><span>PROFILE</span><span>03 SECTIONS</span></div>
+                <div className="profile-console-profile">
+                  <div><span>BIOGRAPHY</span><p>{person.bio}</p></div>
+                  <div><span>AREAS OF EXPERTISE</span><p>{person.expertise.join('  /  ')}</p></div>
+                  <div><span>RESPONSIBILITIES</span><ul>{person.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                </div>
               </section>
-              <section className="profile-data-section" id="governance">
-                <div className="profile-section-heading"><span>03 / RESPONSIBILITIES</span><span>ROLE & GOVERNANCE</span></div>
-                <ul className="profile-responsibilities">{person.responsibilities.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ul>
-              </section>
-            </div>
+            </section>
           </div>
-          <div className="profile-database-footer"><span>XMR ELECTRONICS LTD · PROFILE DATABASE</span><span>INTERNAL DIRECTORY VIEW / {person.code}</span></div>
+          <nav className="profile-console-dock" aria-label="Profile navigation">
+            <a href="/#leadership"><ArrowLeft size={17}/><span>DIRECTORY</span></a>
+            <a href="#profile-information"><span className="profile-dock-symbol">▤</span><span>INFORMATION</span></a>
+            <a href="#profile-assets"><span className="profile-dock-symbol">▣</span><span>ASSETS</span></a>
+            <a href="#profile-biography"><span className="profile-dock-symbol">▦</span><span>PROFILE</span></a>
+            <a href="/#leadership"><span className="profile-dock-symbol">⌕</span><span>SEARCH</span></a>
+          </nav>
+          <footer className="profile-console-footer"><span>XMR ELECTRONICS LTD © PERSONNEL DATABASE</span><span>FICTIONAL DEMONSTRATION PROFILE — NOT A VERIFIED APPOINTMENT</span></footer>
         </div>
-        <nav className="profile-database-tabs" aria-label="Profile sections"><a href="#overview">OVERVIEW</a><a href="#career">BIOGRAPHY</a><a href="#governance">RESPONSIBILITIES</a><a href="/#leadership">DIRECTORY <ArrowLeft size={13} /></a></nav>
-        <p className="profile-demo-note">DEMO CONTENT · This fictional profile is a layout example, not a verified company appointment.</p>
       </main>
       <Footer />
     </>
