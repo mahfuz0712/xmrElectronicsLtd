@@ -1643,3 +1643,17 @@ html,body,#root{width:100%;min-height:100%;background:#000!important;color:#e2e8
 @media(max-width:760px){.software-heading{display:block}.software-heading .section-side-copy{margin-top:24px}.software-grid{grid-template-columns:1fr}.software-card{min-height:340px}.footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}.muxos-hero{min-height:600px}.muxos-hero-content{padding:90px 0}.muxos-feature-grid{grid-template-columns:1fr}.muxos-section{padding:76px 0}}
 @media(max-width:520px){.footer-top{grid-template-columns:1fr 1fr}.footer-brand-col{grid-column:1/-1}.software-card{padding:26px 22px}.software-mark{margin-top:34px}.muxos-title{font-size:clamp(64px,18vw,94px)}}
 @media(prefers-reduced-motion:reduce){[data-scroll-reveal]{opacity:1;transform:none;transition:none}.software-card,.software-link{transition:none}}
+
+
+/* Give the footer brand mark a little more presence without changing the navbar logo. */
+.footer-brand-col .brand-logo {
+  width: 205px;
+  height: 62px;
+}
+
+@media (max-width: 680px) {
+  .footer-brand-col .brand-logo {
+    width: 185px;
+    height: 58px;
+  }
+}
