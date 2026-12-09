@@ -1,0 +1,180 @@
+import { useState, type FormEvent } from 'react';
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Cpu, CircuitBoard, Smartphone,
+  Network, House, Zap, Globe2, Layers3, ShieldCheck, Send, CheckCircle2,
+  Factory, Lightbulb, Boxes, ChevronRight
+} from 'lucide-react';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import { company, productGroups, capabilities } from './data/siteContent';
+import { submitInquiry } from './lib/api';
+
+const iconMap = {
+  cpu: Cpu,
+  circuit: CircuitBoard,
+  mobile: Smartphone,
+  network: Network,
+  home: House,
+  zap: Zap,
+};
+
+function App() {
+  const [form, setForm] = useState({ name: '', email: '', company: '', subject: 'General inquiry', message: '' });
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [error, setError] = useState('');
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus('sending');
+    setError('');
+    try {
+      await submitInquiry(form);
+      setStatus('success');
+      setForm({ name: '', email: '', company: '', subject: 'General inquiry', message: '' });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong.');
+      setStatus('error');
+    }
+  }
+
+  return (
+    <>
+      <Navbar />
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-grid" />
+          <div className="hero-glow" />
+          <div className="container hero-content">
+            <div className="eyebrow"><span className="eyebrow-line" /> BANGLADESH · ELECTRONICS MANUFACTURING</div>
+            <h1>Engineering the<br /><span>everyday future.</span></h1>
+            <p className="hero-description">{company.description}</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#products">Explore our products <ArrowUpRight size={17} /></a>
+              <a className="text-link" href="#about">Discover XMR <ArrowRight size={16} /></a>
+            </div>
+            <div className="hero-meta">
+              <div><strong>01</strong><span>Technology<br />for everyone</span></div>
+              <div><strong>02</strong><span>Designed around<br />real needs</span></div>
+              <div><strong>03</strong><span>Built with<br />purpose</span></div>
+            </div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="orbit orbit-one" />
+            <div className="orbit orbit-two" />
+            <div className="orbit orbit-three" />
+            <div className="core-cube"><div className="cube-face cube-front">XMR</div><div className="cube-face cube-side" /><div className="cube-face cube-top" /></div>
+            <span className="art-label art-label-one">ELECTRONICS / 01</span>
+            <span className="art-label art-label-two">BUILT FOR TOMORROW</span>
+            <span className="art-coordinate">23°48' N<br />90°24' E</span>
+          </div>
+          <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE <ArrowDown size={14} /></a>
+        </section>
+
+        <section className="intro-section section-pad" id="about">
+          <div className="container intro-grid">
+            <div className="section-kicker"><span>01 / WHO WE ARE</span><i /></div>
+            <div className="intro-copy">
+              <p className="overline">A technology company with a broad vision</p>
+              <h2>From the smallest component to the <em>connected world.</em></h2>
+              <div className="intro-bottom">
+                <p>XMR Electronics LTD is a Bangladesh-based electronics manufacturing company with a vision spanning personal technology, computing, components, networking and home electronics.</p>
+                <p>Our ambition is to make useful technology more accessible through thoughtful products, dependable engineering and a long-term commitment to progress.</p>
+              </div>
+              <a className="inline-link" href="#story">More about our story <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="products-section section-pad" id="products">
+          <div className="container">
+            <div className="section-heading">
+              <div><div className="section-kicker"><span>02 / WHAT WE MAKE</span><i /></div><p className="overline">A world of electronics</p><h2>One ecosystem.<br /><em>Many possibilities.</em></h2></div>
+              <p className="section-side-copy">A broad product vision across the technologies people use at home, at work and everywhere in between.</p>
+            </div>
+            <div className="product-grid">
+              {productGroups.map((group) => {
+                const Icon = iconMap[group.icon as keyof typeof iconMap];
+                return (
+                  <article className="product-card" key={group.number}>
+                    <div className="product-card-top"><span>{group.number} / 06</span><Icon size={25} strokeWidth={1.5} /></div>
+                    <h3>{group.title}</h3>
+                    <p>{group.description}</p>
+                    <div className="product-tags">{group.products.map((item) => <span key={item}>{item}</span>)}</div>
+                    <a href="#contact" className="card-arrow" aria-label={`Ask about ${group.title}`}><ArrowUpRight size={18} /></a>
+                  </article>
+                );
+              })}
+            </div>
+            <p className="product-note">Product categories represent XMR’s stated manufacturing scope. Specific models and availability will be announced as products are introduced.</p>
+          </div>
+        </section>
+
+        <section className="capabilities-section section-pad" id="capabilities">
+          <div className="container">
+            <div className="section-kicker"><span>03 / HOW WE WORK</span><i /></div>
+            <div className="capabilities-layout">
+              <div className="capabilities-heading"><p className="overline">Beyond the product</p><h2>Built on ideas.<br /><em>Driven by engineering.</em></h2><p>Technology is more than hardware. It is the thinking, process and partnerships behind every useful product.</p><a href="#contact" className="inline-link">Discuss a partnership <ArrowUpRight size={16} /></a></div>
+              <div className="capability-list">
+                {capabilities.map((item) => <div className="capability-item" key={item.index}><span>{item.index}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><ChevronRight size={19} /></div>)}
+              </div>
+            </div>
+            <div className="principles-strip">
+              <div><Lightbulb /><span>Purposeful innovation</span></div>
+              <div><ShieldCheck /><span>Quality mindset</span></div>
+              <div><Boxes /><span>Connected ecosystem</span></div>
+              <div><Globe2 /><span>Made for the world</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="story-section section-pad" id="story">
+          <div className="container story-grid">
+            <div className="story-visual">
+              <div className="story-visual-inner"><Factory size={56} strokeWidth={1} /><span>THE XMR STORY</span><strong>BUILDING<br />WHAT'S NEXT.</strong><small>BANGLADESH · {company.founded.toUpperCase()}</small></div>
+              <div className="story-index">XMR / STORY / 001</div>
+            </div>
+            <div className="story-copy">
+              <div className="section-kicker"><span>04 / OUR STORY</span><i /></div>
+              <p className="overline">A journey in the making</p>
+              <h2>Rooted here.<br /><em>Looking ahead.</em></h2>
+              <p>{company.history}</p>
+              <div className="story-facts"><div><span>Founded</span><strong>{company.founded}</strong></div><div><span>Headquarters</span><strong>{company.location}</strong></div></div>
+              <div className="founders-block"><span className="overline">FOUNDING TEAM</span>{company.founders.map((founder) => <div className="founder-row" key={founder.name}><div className="founder-avatar">{founder.name.slice(0, 1)}</div><div><strong>{founder.name}</strong><span>{founder.role}</span><p>{founder.bio}</p></div></div>)}</div>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section section-pad" id="contact">
+          <div className="container contact-grid">
+            <div className="contact-copy">
+              <div className="section-kicker"><span>05 / CONTACT</span><i /></div>
+              <p className="overline">Let’s build something meaningful</p>
+              <h2>Have a project<br />in <em>mind?</em></h2>
+              <p>Talk to our team about product inquiries, business partnerships, distribution or other opportunities.</p>
+              <div className="contact-detail"><span>LOCATION</span><strong>Bangladesh</strong></div>
+              <div className="contact-detail"><span>EMAIL</span><strong>{company.email}</strong></div>
+            </div>
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <div className="form-heading"><span>YOUR MESSAGE</span><Send size={18} /></div>
+              <div className="form-row">
+                <label>Your name<input required minLength={2} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Name" /></label>
+                <label>Email address<input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" /></label>
+              </div>
+              <label>Company <span className="optional">(OPTIONAL)</span><input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder="Your organization" /></label>
+              <label>Subject<select value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })}><option>General inquiry</option><option>Product inquiry</option><option>Business partnership</option><option>Distribution</option><option>Careers</option></select></label>
+              <label>Your message<textarea required minLength={10} rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us a little about what you have in mind..." /></label>
+              {status === 'success' && <div className="form-feedback success"><CheckCircle2 size={17} /> Message sent. Thank you for contacting XMR Electronics.</div>}
+              {status === 'error' && <div className="form-feedback error">{error}</div>}
+              <button className="button button-primary form-submit" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending...' : 'Send message'} <ArrowUpRight size={17} /></button>
+              <p className="form-privacy">Your information will only be used to respond to your inquiry.</p>
+            </form>
+          </div>
+        </section>
+        <section className="closing-band"><div className="container closing-inner"><span>THE FUTURE IS BUILT, NOT WAITED FOR.</span><a href="#home">Back to top <ArrowUpRight size={16} /></a></div></section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default App;
