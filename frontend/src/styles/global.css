@@ -2330,3 +2330,130 @@ button:not(.unstyled), .contact-form input, .contact-form textarea,
  .catalog-card>p {min-height:0}
  .catalog-note-band .container {display:grid;gap:8px}
 }
+
+
+/* Unified site-wide accent themes: override legacy fixed accent declarations. */
+:root {
+  --theme-accent:#c4a66a;
+  --theme-accent-bright:#dfc58f;
+  --theme-accent-rgb:196,166,106;
+  --theme-accent-contrast:#111920;
+}
+:root[data-theme="neon-green"] {--theme-accent:#39ff14;--theme-accent-bright:#a5ff8f;--theme-accent-rgb:57,255,20;--theme-accent-contrast:#071307}
+:root[data-theme="neon-orange"] {--theme-accent:#ff6a00;--theme-accent-bright:#ffad70;--theme-accent-rgb:255,106,0;--theme-accent-contrast:#170b03}
+:root[data-theme="neon-yellow"] {--theme-accent:#fff000;--theme-accent-bright:#fff99a;--theme-accent-rgb:255,240,0;--theme-accent-contrast:#171500}
+:root[data-theme="neon-blue"] {--theme-accent:#00c8ff;--theme-accent-bright:#8be7ff;--theme-accent-rgb:0,200,255;--theme-accent-contrast:#031219}
+:root[data-theme="neon-red"] {--theme-accent:#ff2448;--theme-accent-bright:#ff91a4;--theme-accent-rgb:255,36,72;--theme-accent-contrast:#19050a}
+:root[data-theme] {--cyan:var(--theme-accent);--cyan2:var(--theme-accent-bright);--orange:var(--theme-accent)}
+:root[data-theme] ::selection {background:var(--theme-accent);color:var(--theme-accent-contrast)}
+:root[data-theme] .brand-mark {border-color:rgba(var(--theme-accent-rgb),.72)}
+:root[data-theme] .brand-mark span,:root[data-theme] .eyebrow-line,:root[data-theme] .scroll-cue span,:root[data-theme] .section-kicker i {background:var(--theme-accent)}
+:root[data-theme] .overline,:root[data-theme] .hero h1 span,:root[data-theme] .hero-meta strong,
+:root[data-theme] .intro-copy h2 em,:root[data-theme] .section-heading h2 em,
+:root[data-theme] .capabilities-heading h2 em,:root[data-theme] .story-copy h2 em,
+:root[data-theme] .contact-copy h2 em,:root[data-theme] .muxos-title span,
+:root[data-theme] .muxos-section h2 em,:root[data-theme] .leadership-heading h2 em,
+:root[data-theme] .leader-region,:root[data-theme] .leader-role,
+:root[data-theme] .leader-view-profile,:root[data-theme] .profile-console a:hover,
+:root[data-theme] .catalog-section-heading h2 em {color:var(--theme-accent-bright)!important;text-shadow:0 0 12px rgba(var(--theme-accent-rgb),.2)}
+:root[data-theme] .product-card-top svg,:root[data-theme] .card-arrow,
+:root[data-theme] .capability-item>span,:root[data-theme] .principles-strip svg,
+:root[data-theme] .story-visual-inner svg,:root[data-theme] .story-visual-inner small,
+:root[data-theme] .form-heading svg,:root[data-theme] .contact-detail>span,
+:root[data-theme] .catalog-card-top svg,:root[data-theme] .products-catalog-meta svg,
+:root[data-theme] .software-catalog-icon {color:var(--theme-accent)!important}
+:root[data-theme] .nav-links>a:hover,:root[data-theme] .footer-column a:hover,
+:root[data-theme] .inline-link:hover,:root[data-theme] .text-link:hover {color:var(--theme-accent-bright)!important}
+:root[data-theme] .nav-cta,:root[data-theme] .nav-mobile-cta,:root[data-theme] .software-link,
+:root[data-theme] .nav-theme-control,:root[data-theme] .nav-mode-toggle {border-color:rgba(var(--theme-accent-rgb),.58)!important}
+:root[data-theme] .nav-theme-control,:root[data-theme] .nav-mode-toggle {color:var(--theme-accent-bright)!important}
+:root[data-theme] .button-primary,:root[data-theme] .closing-band {
+  background:var(--theme-accent)!important;color:var(--theme-accent-contrast)!important;
+  border-color:var(--theme-accent)!important;box-shadow:0 0 20px rgba(var(--theme-accent-rgb),.16)!important
+}
+:root[data-theme] .button-primary:hover {background:var(--theme-accent-bright)!important}
+:root[data-theme] .product-card,:root[data-theme] .leader-card,:root[data-theme] .catalog-card {border-color:rgba(var(--theme-accent-rgb),.24)}
+:root[data-theme] .product-card:hover,:root[data-theme] .leader-card:hover,:root[data-theme] .catalog-card:hover {
+  border-color:rgba(var(--theme-accent-rgb),.65)!important;box-shadow:0 10px 32px rgba(var(--theme-accent-rgb),.1)
+}
+:root[data-theme] .product-tags span,:root[data-theme] .catalog-card li:before {border-color:rgba(var(--theme-accent-rgb),.45)!important}
+:root[data-theme] .catalog-card li:before {background:var(--theme-accent)!important}
+:root[data-theme] .catalog-note-band p {color:var(--theme-accent)!important}
+:root[data-theme] .software-catalog-card a {color:var(--theme-accent-bright)!important}
+:root[data-theme] .profile-console {--profile-accent:var(--theme-accent)}
+:root[data-theme] .profile-console-corner,:root[data-theme] .profile-console-brand,
+:root[data-theme] .profile-console-person h2,:root[data-theme] .profile-console-panel-title {
+  color:var(--theme-accent-bright)!important;border-color:rgba(var(--theme-accent-rgb),.62)!important
+}
+/* Keep the selected accent visible in both appearance modes. */
+:root[data-mode="light"][data-theme] .nav-theme-control,
+:root[data-mode="light"][data-theme] .nav-mode-toggle {color:var(--theme-accent-contrast)!important;border-color:rgba(var(--theme-accent-rgb),.65)!important}
+:root[data-mode="light"][data-theme] .overline,
+:root[data-mode="light"][data-theme] .catalog-section-heading h2 em {color:var(--theme-accent)!important;text-shadow:none}
+:root[data-mode="light"][data-theme] .button-primary {color:var(--theme-accent-contrast)!important}
+
+/* Responsive navigation: collapse before controls and links become cramped. */
+@media(max-width:1080px) {
+  .nav {gap:12px}
+  .nav-links {gap:15px}
+  .nav-links>a {font-size:11px}
+  .nav-cta {padding:10px 11px}
+}
+@media(max-width:900px) {
+  .site-header {height:72px}
+  .nav {position:relative}
+  .nav-links {
+    display:none;position:absolute;top:72px;left:0;right:0;z-index:30;
+    padding:18px 22px 22px;background:rgba(8,14,20,.98);
+    border:1px solid var(--line);border-top:0;backdrop-filter:blur(18px);
+    flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 32px rgba(0,0,0,.22)
+  }
+  .nav-links.nav-links-open {display:flex}
+  .nav-links>a {padding:13px 3px;border-bottom:1px solid var(--line);font-size:13px}
+  .nav-mobile-cta {display:flex!important;justify-content:flex-start;margin-top:10px}
+  .nav-cta {display:none}
+  .menu-toggle {display:grid;place-items:center;flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--text);padding:9px;cursor:pointer}
+  .nav-theme-control {margin-left:auto}
+}
+@media(max-width:560px) {
+  .site-header {height:66px}
+  .nav-links {top:66px}
+  .brand-logo {width:124px!important;height:42px!important}
+  .nav-theme-control {padding:6px 7px;gap:5px;margin-right:4px}
+  .nav-theme-control svg {width:13px;height:13px}
+  .nav-theme-control select {max-width:82px;font-size:9px}
+  .nav-mode-toggle {padding:7px 8px;margin-right:4px}
+  .nav-mode-toggle span {display:none}
+  .menu-toggle {padding:7px}
+}
+@media(max-width:380px) {
+  .container {width:calc(100% - 28px)}
+  .brand-logo {width:104px!important}
+  .nav-theme-control {padding:5px}
+  .nav-theme-control select {max-width:70px}
+  .nav-mode-toggle {padding:6px}
+  .menu-toggle {padding:6px}
+}
+/* Product catalogue: fluid type and grids at every viewport. */
+.products-catalog-heading {grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr)}
+.catalog-card {min-width:0;overflow-wrap:anywhere}
+.catalog-card h3 {overflow-wrap:normal}
+.catalog-card>p {min-height:0}
+.catalog-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px) {
+  .catalog-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .products-catalog-heading {gap:30px}
+}
+@media(max-width:700px) {
+  .products-catalog-heading {grid-template-columns:minmax(0,1fr);gap:18px}
+  .catalog-section-heading {display:block}
+  .catalog-section-heading>p {margin-top:14px}
+  .catalog-grid {grid-template-columns:minmax(0,1fr)}
+  .catalog-card {min-height:0;padding:21px 18px 38px}
+  .catalog-card>p {min-height:0}
+  .software-catalog-grid {grid-template-columns:minmax(0,1fr)}
+  .catalog-note-band .container {display:grid;gap:8px}
+}
+@media(min-width:701px) and (max-width:1050px) {
+  .catalog-card {min-height:280px}
+}
