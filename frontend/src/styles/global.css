@@ -1563,3 +1563,13 @@ body { background: #000; }
     }
     .menu-toggle { color: var(--cyan); }
 }
+
+/* MUX typography: technical display headings with compact terminal labels. */
+body { font-family: 'Rajdhani', sans-serif; }
+h1, h2, h3, .brand-copy strong { font-family: 'Rajdhani', sans-serif !important; font-weight: 700; }
+.nav-links, .nav-cta, .nav-mobile-cta, .button, .eyebrow, .overline,
+.section-kicker, .hero-meta, .art-label, .art-coordinate,
+.product-card-top, .product-tags, .product-note, .form-heading,
+.contact-form label, .footer-column h4, .footer-bottom {
+  font-family: 'Share Tech Mono', monospace;
+}
