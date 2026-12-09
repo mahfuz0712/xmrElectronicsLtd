@@ -1590,3 +1590,56 @@ html,body,#root{width:100%;min-height:100%;background:#000!important;color:#e2e8
 @media(prefers-reduced-motion:reduce){
   .hero-scene{opacity:.68}
 }
+
+/* Scroll-led motion and the XMR software ecosystem. */
+[data-scroll-reveal]{opacity:0;transform:translate3d(0,42px,0);transition:opacity .8s ease,transform .85s cubic-bezier(.2,.72,.2,1);will-change:opacity,transform}
+[data-scroll-reveal].is-visible{opacity:1;transform:translate3d(0,0,0)}
+.product-card[data-scroll-reveal],.capability-item[data-scroll-reveal]{transition-duration:.7s}
+.product-card:nth-child(2)[data-scroll-reveal],.capability-item:nth-child(2)[data-scroll-reveal]{transition-delay:.08s}
+.product-card:nth-child(3)[data-scroll-reveal],.capability-item:nth-child(3)[data-scroll-reveal]{transition-delay:.16s}
+.product-card:nth-child(4)[data-scroll-reveal],.capability-item:nth-child(4)[data-scroll-reveal]{transition-delay:.24s}
+.software-section{background:#020713;border-block:1px solid rgba(7,87,255,.18)}
+.software-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;margin:42px 0 54px}
+.software-heading h2{font:600 clamp(44px,5vw,72px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:0}
+.software-heading h2 em{font-style:normal;color:#0757ff;text-shadow:0 0 24px rgba(7,87,255,.25)}
+.software-heading .section-side-copy{max-width:420px;margin:0 0 8px}
+.software-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.software-card{position:relative;min-height:390px;padding:clamp(28px,4vw,52px);overflow:hidden;background:linear-gradient(145deg,#050d20,#02050d 72%);border:1px solid rgba(7,87,255,.35);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);transition:transform .35s,border-color .35s,box-shadow .35s}
+.software-card:after{content:"";position:absolute;width:300px;height:300px;right:-130px;bottom:-180px;border:1px solid rgba(7,87,255,.4);transform:rotate(45deg);box-shadow:0 0 0 24px rgba(7,87,255,.025),0 0 0 48px rgba(7,87,255,.02);pointer-events:none}
+.software-card:hover{transform:translateY(-7px);border-color:#0757ff;box-shadow:0 12px 48px rgba(0,45,186,.18)}
+.software-card-top{display:flex;align-items:center;justify-content:space-between;color:#8295b8;font:600 11px 'Share Tech Mono',monospace;letter-spacing:1.5px}
+.software-card-top svg{color:#0757ff}
+.software-mark{margin:42px 0 24px;color:#e5edff;font:800 clamp(36px,4vw,54px)/1 Manrope,sans-serif;letter-spacing:-.06em;text-shadow:0 0 22px rgba(7,87,255,.2)}
+.software-mark span{color:#0757ff;margin-left:8px}
+.software-card h3{font:650 clamp(22px,2vw,29px)/1.2 Manrope,sans-serif;max-width:440px;margin-bottom:14px}
+.software-card p{max-width:510px;color:#9aa9c1;font-size:15px;line-height:1.85;margin-bottom:28px}
+.software-link{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;color:#c8d8ff;font-size:14px;font-weight:700;border-bottom:1px solid #0757ff;padding-bottom:8px;transition:gap .2s,color .2s}
+.software-link:hover{gap:16px;color:#fff}
+.footer-top{grid-template-columns:1.5fr .8fr 1fr 1fr 1.15fr}
+.footer-software>a{display:flex;align-items:center;gap:8px}
+.footer-software>a svg{color:#0757ff;flex:none}
+.muxos-page{min-height:100vh;background:#000;color:#e2e8f2}
+.muxos-page-header{height:82px;border-bottom:1px solid rgba(7,87,255,.25);display:flex;align-items:center}
+.muxos-page-header .container{display:flex;align-items:center;justify-content:space-between}
+.muxos-back{display:inline-flex;align-items:center;gap:10px;color:#b8c8e8;font-size:14px}
+.muxos-hero{position:relative;min-height:650px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 76% 48%,rgba(0,55,190,.18),transparent 42%),#000}
+.muxos-hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(7,87,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(7,87,255,.07) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.muxos-hero-content{position:relative;z-index:1;padding:110px 0}
+.muxos-eyebrow{color:#7d9bd7;font:600 12px 'Share Tech Mono',monospace;letter-spacing:2px}
+.muxos-title{font:800 clamp(72px,11vw,148px)/.9 Manrope,sans-serif;letter-spacing:-.08em;margin:30px 0}
+.muxos-title span{color:#0757ff;text-shadow:0 0 18px rgba(7,87,255,.6),0 0 70px rgba(0,45,186,.35)}
+.muxos-lead{max-width:660px;color:#aab8d0;font-size:clamp(17px,1.5vw,21px);line-height:1.85}
+.muxos-section{padding:100px 0;border-top:1px solid rgba(7,87,255,.18)}
+.muxos-section h2{font:650 clamp(36px,5vw,62px)/1.1 Manrope,sans-serif;letter-spacing:-.05em;margin:20px 0}
+.muxos-section h2 em{color:#0757ff;font-style:normal}
+.muxos-section p{max-width:760px;color:#9aa9c1;font-size:16px;line-height:1.9}
+.muxos-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+.muxos-feature{padding:28px;background:#030817;border:1px solid rgba(7,87,255,.3);min-height:190px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.muxos-feature svg{color:#0757ff;margin-bottom:22px}
+.muxos-feature h3{font:650 20px Manrope,sans-serif;margin-bottom:10px}
+.muxos-feature p{font-size:14px;margin:0}
+.muxos-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+@media(max-width:1050px){.footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-brand-col{grid-column:1/-1}}
+@media(max-width:760px){.software-heading{display:block}.software-heading .section-side-copy{margin-top:24px}.software-grid{grid-template-columns:1fr}.software-card{min-height:340px}.footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}.muxos-hero{min-height:600px}.muxos-hero-content{padding:90px 0}.muxos-feature-grid{grid-template-columns:1fr}.muxos-section{padding:76px 0}}
+@media(max-width:520px){.footer-top{grid-template-columns:1fr 1fr}.footer-brand-col{grid-column:1/-1}.software-card{padding:26px 22px}.software-mark{margin-top:34px}.muxos-title{font-size:clamp(64px,18vw,94px)}}
+@media(prefers-reduced-motion:reduce){[data-scroll-reveal]{opacity:1;transform:none;transition:none}.software-card,.software-link{transition:none}}
