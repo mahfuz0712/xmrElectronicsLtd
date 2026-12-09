@@ -2473,3 +2473,54 @@ button:not(.unstyled), .contact-form input, .contact-form textarea,
 :root[data-theme] .contact-form input:focus,:root[data-theme] .contact-form textarea:focus,:root[data-theme] .contact-form select:focus {border-color:var(--theme-accent)!important;box-shadow:0 0 0 1px var(--theme-accent),0 0 14px rgba(var(--theme-accent-rgb),.2)!important}
 :root[data-theme] .nav-theme-control:focus-within {border-color:var(--theme-accent)!important}
 :root[data-theme] .catalog-card-top svg,:root[data-theme] .software-catalog-icon {color:var(--theme-accent)!important}
+
+
+/* XMR interface controls — universal angular cut-corner treatment.
+   Inspired by the four-corner frame geometry in the supplied personnel-record reference. */
+:root {
+  --xmr-control-cut:8px;
+  --xmr-control-corner:10px;
+}
+:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+.button,.button-primary,.nav-cta,.nav-mobile-cta,.muxos-cta,.form-submit,
+.nav-mode-toggle,.nav-theme-control,.menu-toggle,.software-link,.text-link,.inline-link,
+.leader-view-profile,.catalog-card a,.software-catalog-card a,.closing-inner a) {
+  border-radius:0!important;
+  clip-path:polygon(
+    0 var(--xmr-control-cut),
+    var(--xmr-control-cut) 0,
+    calc(100% - var(--xmr-control-cut)) 0,
+    100% var(--xmr-control-cut),
+    100% calc(100% - var(--xmr-control-cut)),
+    calc(100% - var(--xmr-control-cut)) 100%,
+    var(--xmr-control-cut) 100%,
+    0 calc(100% - var(--xmr-control-cut))
+  );
+}
+:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+.button,.button-primary,.nav-cta,.nav-mobile-cta,.muxos-cta,.form-submit,
+.nav-mode-toggle,.nav-theme-control,.menu-toggle,.software-link,
+.leader-view-profile,.catalog-card a,.software-catalog-card a,.closing-inner a) {
+  position:relative;
+}
+:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+.button,.button-primary,.nav-cta,.nav-mobile-cta,.muxos-cta,.form-submit,
+.nav-mode-toggle,.nav-theme-control,.menu-toggle,.software-link,
+.leader-view-profile,.catalog-card a,.software-catalog-card a,.closing-inner a):focus-visible {
+  outline:1px solid var(--theme-accent,var(--cyan));
+  outline-offset:3px;
+}
+:where(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+.button,.button-primary,.nav-cta,.nav-mobile-cta,.muxos-cta,.form-submit,
+.nav-mode-toggle,.nav-theme-control,.menu-toggle,.software-link,
+.leader-view-profile,.catalog-card a,.software-catalog-card a,.closing-inner a):disabled {
+  cursor:not-allowed;
+}
+/* Compact icon controls use smaller chamfers but retain the same geometry. */
+:where(.menu-toggle,.nav-mode-toggle) {
+  --xmr-control-cut:5px;
+}
+/* Keep form fields rectangular too; only actionable controls receive cut corners. */
+:where(input:not([type="button"]):not([type="submit"]):not([type="reset"]),textarea,select) {
+  border-radius:0;
+}
