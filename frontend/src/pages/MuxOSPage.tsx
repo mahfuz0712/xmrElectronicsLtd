@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Code2, Cpu, Layers3, ShieldCheck, Terminal, MonitorCog } from 'lucide-react';
-import Logo from './Logo';
+import Logo from '../components/Logo';
 import Footer from '../components/Footer';
 
 const features = [
