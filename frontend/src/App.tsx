@@ -178,10 +178,44 @@ function App() {
           </div>
         </section>
 
+        <section className="leadership-section section-pad" id="leadership" data-scroll-reveal>
+          <div className="container">
+            <div className="section-kicker"><span>05 / LEADERSHIP & GOVERNANCE</span><i /></div>
+            <div className="leadership-heading">
+              <div><p className="overline">The people behind the vision</p><h2>Leadership with<br /><em>purpose and direction.</em></h2></div>
+              <p className="section-side-copy">Meet a sample of the leadership roles that shape the XMR ecosystem. These are illustrative demo profiles for the website layout, not verified company appointments.</p>
+            </div>
+            <div className="leadership-grid">
+              {[
+                { name: 'Adrian Cole', role: 'Founder & Chairman', region: 'Global Strategy', bio: 'Sets the long-term direction and guides the company’s mission, values and strategic priorities.', image: 'https://randomuser.me/api/portraits/men/32.jpg', code: 'XMR / 001' },
+                { name: 'Nadia Rahman', role: 'Chief Executive Officer', region: 'Executive Office', bio: 'Leads company operations, business growth and the execution of XMR’s corporate strategy.', image: 'https://randomuser.me/api/portraits/women/44.jpg', code: 'XMR / 002' },
+                { name: 'Ethan Brooks', role: 'Chief Technology Officer', region: 'Technology & R&D', bio: 'Oversees engineering, product development, software platforms and technology architecture.', image: 'https://randomuser.me/api/portraits/men/46.jpg', code: 'XMR / 003' },
+                { name: 'Farhan Ahmed', role: 'Country Manager — Bangladesh', region: 'Bangladesh Operations', bio: 'Coordinates local operations, partnerships, market development and regional execution.', image: 'https://randomuser.me/api/portraits/men/75.jpg', code: 'XMR / 004' },
+                { name: 'Olivia Bennett', role: 'Director of Operations', region: 'Operations & Supply Chain', bio: 'Works across delivery, operational planning, quality processes and organizational efficiency.', image: 'https://randomuser.me/api/portraits/women/68.jpg', code: 'XMR / 005' },
+                { name: 'Daniel Kim', role: 'Board Director', region: 'Board of Directors', bio: 'Contributes independent perspective, governance oversight and guidance on sustainable growth.', image: 'https://randomuser.me/api/portraits/men/11.jpg', code: 'XMR / 006' },
+              ].map((person) => (
+                <article className="leader-card" key={person.code}>
+                  <div className="leader-photo-wrap">
+                    <img src={person.image} alt={`${person.name} — demo profile`} loading="lazy" />
+                    <span className="leader-code">{person.code}</span>
+                  </div>
+                  <div className="leader-info">
+                    <span className="leader-region">{person.region}</span>
+                    <h3>{person.name}</h3>
+                    <p className="leader-role">{person.role}</p>
+                    <p className="leader-bio">{person.bio}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="leadership-disclaimer">DEMO CONTENT · Names, portraits and biographies are illustrative placeholders and should be replaced with approved company leadership information before publication.</p>
+          </div>
+        </section>
+
         <section className="contact-section section-pad" id="contact" data-scroll-reveal>
           <div className="container contact-grid">
             <div className="contact-copy">
-              <div className="section-kicker"><span>05 / CONTACT</span><i /></div>
+              <div className="section-kicker"><span>06 / CONTACT</span><i /></div>
               <p className="overline">Let’s build something meaningful</p>
               <h2>Have a project<br />in <em>mind?</em></h2>
               <p>Talk to our team about product inquiries, business partnerships, distribution or other opportunities.</p>
